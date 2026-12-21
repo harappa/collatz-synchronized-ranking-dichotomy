@@ -1,0 +1,111 @@
+# 2026-12-21T01:16:30+09:00 $ (cat computations/walnut_maps_f_h.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar   (Walnut commit c3343cd54d75, openjdk version "17.0.21.1" 2026-11-17)
+Welcome to Walnut v8.0-alpha! Type "help;" to see all available commands.
+Starting Walnut session: Session/2026_12_21_01_16_30/
+
+[Walnut]$ # Walnut script for Propositions 7.1 and 7.3 of the paper (base 2, most significant digit first).
+
+[Walnut]$ # Run from the Walnut directory:  (cat walnut_maps_f_h.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar
+
+[Walnut]$ # Expected results, in order: TRUE x9, FALSE (fdesc_lt), FALSE (Tdesc_ordf), TRUE x5, FALSE (hdesc_lt), TRUE.
+
+[Walnut]$ #
+
+[Walnut]$ # Proposition 7.1. pbtau(n, p): p = 2^tau(n) for n >= 1, where tau(n) = nu_2(n + V_2(n)) (regular expression).
+
+[Walnut]$ # fmap: the map f, f(2k) = k, f(4k+3) = 6k+5, f(8k+1) = 4k+1, f(8k+5) = 4k+1.
+
+[Walnut]$ # tmap: the map T, T(2k) = k, T(2k+1) = 3k+2.
+
+[Walnut]$ # ordf: the relation of descent of f, y < x iff tau(y) < tau(x), or tau(y) = tau(x) and y < x (y, x >= 1).
+
+[Walnut]$ Set from brics:4 states - 14ms
+
+[Walnut]$ Converted from brics:2 states - 1ms
+
+[Walnut]$ 
+[Walnut]$ 
+[Walnut]$ # TRUE: pbtau is the graph of a function defined for every n >= 1.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: fmap is the graph of a function defined for every n >= 1.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: ordf is irreflexive and transitive.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: the descent (b), f(n) precedes n for n >= 3.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # FALSE: f does not descend in the usual order (f(3) = 5).
+
+[Walnut]$ ____
+FALSE
+
+[Walnut]$ # FALSE: T does not descend along ordf.
+
+[Walnut]$ ____
+FALSE
+
+[Walnut]$ #
+
+[Walnut]$ # Proposition 7.3. hmap: the map h, h(2k) = k, h(2k+1) = 2k+2.
+
+[Walnut]$ # phih: the ranking Phi_h, Phi_h(2k) = 4k, Phi_h(2k+1) = 4k+5; ordh: y < x iff Phi_h(y) < Phi_h(x).
+
+[Walnut]$ 
+[Walnut]$ 
+[Walnut]$ 
+[Walnut]$ # TRUE: hmap and phih are functions defined for every n >= 1, and phih is injective.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: the descent (b), h(n) precedes n for n >= 3.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # FALSE: h does not descend in the usual order (h(3) = 4).
+
+[Walnut]$ ____
+FALSE
+
+[Walnut]$ # TRUE: h(n) <= n + 1 for n >= 1.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$
+# exit status 0, 2026-12-21T01:16:30+09:00

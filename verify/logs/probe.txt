@@ -1,0 +1,1062 @@
+# 2026-12-21T08:56:16+09:00 $ lake env lean verify/Probe.lean > probe.txt
+theorem Collatz.Buchi.Paper.paper_thm_A.{u_1} : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n :=
+fun {τ} [Fintype τ] {k} hk {R} {N} hN htrans hwf => Collatz.Buchi.autoWF_all hk hN htrans hwf
+theorem Collatz.Buchi.Paper.paper_thm_B.{u_1} : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ {D : Set ℕ} {c : ℕ},
+              (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+                (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                  ¬∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAcc.IsReturn D n j → R (Collatz.Buchi.T^[j] n) n :=
+fun {τ} [Fintype τ] {k} hk {R} {N} hN htrans hwf {D} {c} hper hodd =>
+  Collatz.Buchi.AutoWFAcc.autoWF_acc hk hN htrans hwf hper hodd
+theorem Collatz.Buchi.Paper.paper_thm_B_syr.{u_1} : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R → ¬∀ (n : ℕ), n % 2 = 1 → 3 ≤ n → R (Collatz.Buchi.AutoWFAcc.syr n) n :=
+fun {τ} [Fintype τ] {k} hk {R} {N} hN htrans hwf => Collatz.Buchi.AutoWFAcc.autoWF_syr hk hN htrans hwf
+theorem Collatz.Buchi.Paper.paper_thm_C.{u_1} : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ} {Φ : ℕ → ℕ}
+  {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k →
+    Collatz.Buchi.GraphRecognizedBy k Φ M →
+      ∀ (f : ℕ → ℕ) (F : Finset ℕ) {c : ℕ},
+        1 ≤ c →
+          (∀ n ∉ F, Φ (f n) < Φ n) →
+            (∀ (n : ℕ), n ≤ c * f n) →
+              ∀ (n j : ℕ),
+                (∀ i < j, f^[i] n ∉ F) → f^[j] n < k ^ Fintype.card σ * (k * (k ^ Fintype.card σ * (k * n + 1)) + 1) :=
+fun {σ} [Fintype σ] {k} {Φ} {M} hk hM f F {c} hc H1 H2 n j hout =>
+  Collatz.Buchi.excursion_bound hk hM f F hc H1 H2 n j hout
+theorem Collatz.Buchi.Paper.paper_thm_C_T.{u_1} : ∀ {σ : Type u_1} [Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k → Collatz.Buchi.GraphRecognizedBy k Φ M → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n :=
+fun {σ} [Fintype σ] {k} {Φ} {M} hk hM => Collatz.Buchi.lemmaB_via_general hk hM
+theorem Collatz.Buchi.Paper.paper_thm_D : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.NoNeutral → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'') :=
+fun {M} g hn => Collatz.SyncDicho.FMap.sync_dicho_strong g hn
+theorem Collatz.Buchi.Paper.paper_thm_D_halt : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.AllHalt → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'') :=
+fun {M} g hh => Collatz.SyncDicho.FMap.sync_dicho g hh
+theorem Collatz.Buchi.Paper.paper_thm_D_pres : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.NoNeutral → (g.CondA ↔ g.CondAPres) :=
+fun {M} g hn => Collatz.SyncDicho.FMap.sync_dicho_pres g hn
+theorem Collatz.Buchi.Paper.paper_thm_6_18.{u_1} : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ (B r : ℕ),
+              1 ≤ r →
+                ∃ x, (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) ∧ ∀ (d : ℕ), 1 ≤ d → d ≤ r → ¬R (Collatz.Buchi.T^[d] x) x :=
+fun {τ} [Fintype τ] {k} hk {R} {N} hN htrans hwf B r hr =>
+  Collatz.Buchi.AutoWFWindow.autoWF_window hk hN htrans hwf B r hr
+theorem Collatz.Buchi.Paper.paper_cor_6_19.{u_1} : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R → ∀ (X0 : ℕ), ¬∀ (n : ℕ), X0 ≤ n → R (Collatz.Buchi.T n) n :=
+fun {τ} [Fintype τ] {k} hk {R} {N} hN htrans hwf X0 => Collatz.Buchi.AutoWFWindow.autoWF_X0_all hk hN htrans hwf X0
+def Collatz.Buchi.T : ℕ → ℕ :=
+fun n => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2
+def Collatz.Buchi.padTo : ℕ → List ℕ → List ℕ :=
+fun L l => l ++ List.replicate (L - l.length) 0
+def Collatz.Buchi.encPair : ℕ → ℕ → ℕ → List (ℕ × ℕ) :=
+fun k n m =>
+  (Collatz.Buchi.padTo (max (k.digits n).length (k.digits m).length) (k.digits n)).zip
+    (Collatz.Buchi.padTo (max (k.digits n).length (k.digits m).length) (k.digits m))
+def Collatz.Buchi.RelRecognizedBy.{u_1} : {τ : Type u_1} → ℕ → (ℕ → ℕ → Prop) → DFA (ℕ × ℕ) τ → Prop :=
+fun {τ} k R N => ∀ (y x : ℕ), Collatz.Buchi.encPair k y x ∈ N.accepts ↔ R y x
+def Collatz.Buchi.GraphRecognizedBy.{u_1} : {σ : Type u_1} → ℕ → (ℕ → ℕ) → DFA (ℕ × ℕ) σ → Prop :=
+fun {σ} k Φ M => ∀ (n m : ℕ), Collatz.Buchi.encPair k n m ∈ M.accepts ↔ m = Φ n
+def Collatz.Buchi.KRecognizable : ℕ → (ℕ → ℕ) → Prop :=
+fun k Φ => ∃ σ x M, Collatz.Buchi.GraphRecognizedBy k Φ M
+def Collatz.Buchi.AutoWFAcc.IsReturn : Set ℕ → ℕ → ℕ → Prop :=
+fun D n j => 1 ≤ j ∧ Collatz.Buchi.T^[j] n ∈ D ∧ ∀ (i : ℕ), 1 ≤ i → i < j → Collatz.Buchi.T^[i] n ∉ D
+def Collatz.Buchi.AutoWFAcc.syr : ℕ → ℕ :=
+fun n => (3 * n + 1) / 2 ^ padicValNat 2 (3 * n + 1)
+structure Collatz.SyncDicho.Branch : Type
+number of parameters: 0
+fields:
+  Collatz.SyncDicho.Branch.A : ℕ
+  Collatz.SyncDicho.Branch.b : ℤ
+  Collatz.SyncDicho.Branch.d : ℕ
+constructor:
+  Collatz.SyncDicho.Branch.mk (A : ℕ) (b : ℤ) (d : ℕ) : Collatz.SyncDicho.Branch
+structure Collatz.SyncDicho.FMap (M : ℕ) : Type
+number of parameters: 1
+fields:
+  Collatz.SyncDicho.FMap.br : Fin M → Option Collatz.SyncDicho.Branch
+  Collatz.SyncDicho.FMap.two_le : 2 ≤ M
+  Collatz.SyncDicho.FMap.F1 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), self.br s = some β → 1 ≤ β.A ∧ β.A.Coprime M
+  Collatz.SyncDicho.FMap.F2 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), self.br s = some β → 1 ≤ β.d ∧ β.d ∣ M
+  Collatz.SyncDicho.FMap.F3 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), self.br s = some β → ↑β.d ∣ ↑β.A * ↑↑s + β.b
+  Collatz.SyncDicho.FMap.F4 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch),
+      self.br s = some β → ∀ (x : ℕ), 1 ≤ x → x % M = ↑s → ↑β.d ≤ ↑β.A * ↑x + β.b
+constructor:
+  Collatz.SyncDicho.FMap.mk {M : ℕ} (br : Fin M → Option Collatz.SyncDicho.Branch) (two_le : 2 ≤ M)
+    (F1 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), br s = some β → 1 ≤ β.A ∧ β.A.Coprime M)
+    (F2 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), br s = some β → 1 ≤ β.d ∧ β.d ∣ M)
+    (F3 : ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), br s = some β → ↑β.d ∣ ↑β.A * ↑↑s + β.b)
+    (F4 :
+      ∀ (s : Fin M) (β : Collatz.SyncDicho.Branch),
+        br s = some β → ∀ (x : ℕ), 1 ≤ x → x % M = ↑s → ↑β.d ≤ ↑β.A * ↑x + β.b) :
+    Collatz.SyncDicho.FMap M
+def Collatz.SyncDicho.FMap.cls : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → Fin M :=
+fun {M} g x => ⟨x % M, ⋯⟩
+def Collatz.SyncDicho.FMap.ActiveClass : {M : ℕ} → Collatz.SyncDicho.FMap M → Fin M → Prop :=
+fun {M} g s => (g.br s).isSome = true
+def Collatz.SyncDicho.FMap.Active : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → Prop :=
+fun {M} g x => 1 ≤ x ∧ g.ActiveClass (g.cls x)
+def Collatz.SyncDicho.FMap.step : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → ℕ :=
+fun {M} g x =>
+  match g.br (g.cls x) with
+  | some β => ((↑β.A * ↑x + β.b) / ↑β.d).toNat
+  | none => x
+def Collatz.SyncDicho.FMap.Halts : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → Prop :=
+fun {M} g x => ∃ j, (∀ i < j, g.Active (g.step^[i] x)) ∧ g.br (g.cls (g.step^[j] x)) = none
+def Collatz.SyncDicho.FMap.AllHalt : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∀ (x : ℕ), 1 ≤ x → g.Halts x
+def Collatz.SyncDicho.FMap.coefA : {M : ℕ} → Collatz.SyncDicho.FMap M → Fin M → ℕ :=
+fun {M} g s =>
+  match g.br s with
+  | some β => β.A
+  | none => 1
+def Collatz.SyncDicho.FMap.coefD : {M : ℕ} → Collatz.SyncDicho.FMap M → Fin M → ℕ :=
+fun {M} g s =>
+  match g.br s with
+  | some β => β.d
+  | none => 1
+def Collatz.SyncDicho.FMap.Edge : {M : ℕ} → Collatz.SyncDicho.FMap M → Fin M → Fin M → Prop :=
+fun {M} g s t => ∃ β, g.br s = some β ∧ g.ActiveClass t ∧ ↑↑t ≡ (↑β.A * ↑↑s + β.b) / ↑β.d [ZMOD ↑(M / β.d)]
+def Collatz.SyncDicho.FMap.Walk : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → (ℕ → Fin M) → Prop :=
+fun {M} g L p => ∀ i < L, g.Edge (p i) (p (i + 1))
+def Collatz.SyncDicho.FMap.ClosedWalk : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → (ℕ → Fin M) → Prop :=
+fun {M} g L p => 1 ≤ L ∧ p L = p 0 ∧ g.Walk L p
+def Collatz.SyncDicho.FMap.prodA : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → (ℕ → Fin M) → ℕ :=
+fun {M} g L p => ∏ i ∈ Finset.range L, g.coefA (p i)
+def Collatz.SyncDicho.FMap.prodD : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → (ℕ → Fin M) → ℕ :=
+fun {M} g L p => ∏ i ∈ Finset.range L, g.coefD (p i)
+def Collatz.SyncDicho.FMap.NoExpanding : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∀ (L : ℕ) (p : ℕ → Fin M), g.ClosedWalk L p → g.prodA L p ≤ g.prodD L p
+def Collatz.SyncDicho.FMap.NoNeutral : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∀ (L : ℕ) (p : ℕ → Fin M), g.ClosedWalk L p → g.prodA L p ≠ g.prodD L p
+def Collatz.SyncDicho.FMap.SyncRank : {M : ℕ} → Collatz.SyncDicho.FMap M → ℕ → Prop :=
+fun {M} g k =>
+  ∃ Φ,
+    Collatz.Buchi.KRecognizable k Φ ∧
+      (∀ (v : ℕ), (Φ ⁻¹' {v}).Finite) ∧ ∃ F, ∀ (n : ℕ), g.Active n → n ∉ F → Φ (g.step n) < Φ n
+def Collatz.SyncDicho.FMap.CondA : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∃ k, 2 ≤ k ∧ g.SyncRank k
+def Collatz.SyncDicho.FMap.CondA' : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∀ (k : ℕ), 2 ≤ k → g.SyncRank k
+def Collatz.SyncDicho.FMap.classAffine : {M : ℕ} → Collatz.SyncDicho.FMap M → (Fin M → ℕ) → (Fin M → ℕ) → ℕ → ℕ :=
+fun {M} g a c n => a (g.cls n) * n + c (g.cls n)
+def Collatz.SyncDicho.FMap.CondA'' : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g =>
+  ∃ a c,
+    (∀ (v : ℕ), (g.classAffine a c ⁻¹' {v}).Finite) ∧
+      ∃ F, ∀ (n : ℕ), g.Active n → n ∉ F → g.classAffine a c (g.step n) < g.classAffine a c n
+def Collatz.SyncDicho.FMap.CondB : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => ∃ C, ∀ (n j : ℕ), 1 ≤ n → (∀ i < j, g.Active (g.step^[i] n)) → g.step^[j] n ≤ C * n + C
+def Collatz.SyncDicho.FMap.CondC : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g => g.NoExpanding
+def Collatz.SyncDicho.FMap.CondAPres : {M : ℕ} → Collatz.SyncDicho.FMap M → Prop :=
+fun {M} g =>
+  ∃ Φ,
+    ∅.Definable FirstOrder.Language.presburger {v | v 1 = Φ (v 0)} ∧
+      (∀ (v : ℕ), (Φ ⁻¹' {v}).Finite) ∧ ∃ F, ∀ (n : ℕ), g.Active n → n ∉ F → Φ (g.step n) < Φ n
+@Collatz.Buchi.Paper.paper_thm_A : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_thm_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_B : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ {D : Set ℕ} {c : ℕ},
+              (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+                (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                  ¬∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAcc.IsReturn D n j → R (Collatz.Buchi.T^[j] n) n
+'Collatz.Buchi.Paper.paper_thm_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_B_syr : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R → ¬∀ (n : ℕ), n % 2 = 1 → 3 ≤ n → R (Collatz.Buchi.AutoWFAcc.syr n) n
+'Collatz.Buchi.Paper.paper_thm_B_syr' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_C : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k →
+    Collatz.Buchi.GraphRecognizedBy k Φ M →
+      ∀ (f : ℕ → ℕ) (F : Finset ℕ) {c : ℕ},
+        1 ≤ c →
+          (∀ n ∉ F, Φ (f n) < Φ n) →
+            (∀ (n : ℕ), n ≤ c * f n) →
+              ∀ (n j : ℕ),
+                (∀ i < j, f^[i] n ∉ F) → f^[j] n < k ^ Fintype.card σ * (k * (k ^ Fintype.card σ * (k * n + 1)) + 1)
+'Collatz.Buchi.Paper.paper_thm_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_C_T : ∀ {σ : Type u_1} [Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k → Collatz.Buchi.GraphRecognizedBy k Φ M → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n
+'Collatz.Buchi.Paper.paper_thm_C_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_D : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.NoNeutral → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'')
+'Collatz.Buchi.Paper.paper_thm_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_D_halt : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.AllHalt → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'')
+'Collatz.Buchi.Paper.paper_thm_D_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_D_pres : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.NoNeutral → (g.CondA ↔ g.CondAPres)
+'Collatz.Buchi.Paper.paper_thm_D_pres' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_2 : ∀ {k a b s : ℕ},
+  2 ≤ k → (k.digits a).length ≤ (k.digits b).length + s → a < k ^ s * (k * b + 1)
+'Collatz.Buchi.Paper.paper_lem_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_3 : ∀ {α : Type u_1} {σ : Type u_2} [inst : Fintype σ] (M : DFA α σ) {u v : List α},
+  u ++ v ∈ M.accepts →
+    Fintype.card σ < v.length →
+      ∃ a b c r,
+        v = a ++ b ++ c ++ r ∧
+          b ≠ [] ∧
+            r ≠ [] ∧
+              (a ++ b ++ c).length = Fintype.card σ ∧
+                ∀ (t : ℕ), u ++ (a ++ (List.replicate t b).flatten ++ c ++ r) ∈ M.accepts
+'Collatz.Buchi.Paper.paper_lem_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_3_weak : ∀ {α : Type u_1} {σ : Type u_2} [inst : Fintype σ] (M : DFA α σ)
+  {u v : List α},
+  u ++ v ∈ M.accepts →
+    Fintype.card σ < v.length →
+      ∃ a b c r,
+        v = a ++ b ++ c ++ r ∧
+          b ≠ [] ∧ r ≠ [] ∧ ∀ (t : ℕ), u ++ (a ++ (List.replicate t b).flatten ++ c ++ r) ∈ M.accepts
+'Collatz.Buchi.Paper.paper_lem_2_3_weak' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_4 : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ (M : DFA (ℕ × ℕ) σ) {X Y : ℕ},
+      Collatz.Buchi.encPair k X Y ∈ M.accepts →
+        (k.digits Y).length + Fintype.card σ < (k.digits X).length →
+          ∃ f,
+            (∀ (t : ℕ), Collatz.Buchi.encPair k (f t) Y ∈ M.accepts) ∧
+              (∀ (t : ℕ), t ≤ (k.digits (f t)).length) ∧ (k.digits (f 0)).length < (k.digits X).length
+'Collatz.Buchi.Paper.paper_lem_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_5 : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ (M : DFA (ℕ × ℕ) σ) {X Y : ℕ},
+      Collatz.Buchi.encPair k X Y ∈ M.accepts →
+        (k.digits Y).length + Fintype.card σ < (k.digits X).length →
+          ∃ f β p,
+            0 < β ∧
+              1 ≤ p ∧
+                (∀ (t : ℕ), Collatz.Buchi.encPair k (f t) Y ∈ M.accepts) ∧ ∀ (t : ℕ), f (t + 1) = f t + β * k ^ (p * t)
+'Collatz.Buchi.Paper.paper_lem_2_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_6 : ∀ {τ : Type u_1} [inst : Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        ∀ {x : ℕ}, {y | R y x}.Finite → ∀ {y : ℕ}, R y x → (k.digits y).length ≤ (k.digits x).length + Fintype.card τ
+'Collatz.Buchi.Paper.paper_lem_2_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_6_allFin : ∀ {τ : Type u_1} [inst : Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x : ℕ), {y | R y x}.Finite) →
+          ∀ {y x : ℕ}, R y x → (k.digits y).length ≤ (k.digits x).length + Fintype.card τ
+'Collatz.Buchi.Paper.paper_lem_2_6_allFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_7_a : ∀ (i n : ℕ), n ≤ 2 ^ i * Collatz.Buchi.T^[i] n
+'Collatz.Buchi.Paper.paper_lem_2_7_a' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_7_c : ∀ z ≤ 2, ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ 2
+'Collatz.Buchi.Paper.paper_lem_2_7_c' depends on axioms: [propext]
+Collatz.Buchi.Paper.paper_lem_2_7_d : ∀ (a q : ℕ),
+  1 ≤ q → ∀ j ≤ a, Collatz.Buchi.T^[j] (2 ^ a * q - 1) = 3 ^ j * 2 ^ (a - j) * q - 1
+'Collatz.Buchi.Paper.paper_lem_2_7_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_7_d_one : ∀ (a j : ℕ), j ≤ a → Collatz.Buchi.T^[j] (2 ^ a - 1) = 3 ^ j * 2 ^ (a - j) - 1
+'Collatz.Buchi.Paper.paper_lem_2_7_d_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_7_d_ge : ∀ (a j : ℕ), j ≤ a → 2 ^ a - 1 ≤ Collatz.Buchi.T^[j] (2 ^ a - 1)
+'Collatz.Buchi.Paper.paper_lem_2_7_d_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_7_e : ∀ (K : ℕ), ∃ a, 2 ≤ a ∧ K * 2 ^ a < 3 ^ a - 1
+'Collatz.Buchi.Paper.paper_lem_2_7_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_8 : ∀ (j n : ℕ),
+  ∃ e, ∀ (m : ℕ), Collatz.Buchi.T^[j] (n + 2 ^ j * m) = Collatz.Buchi.T^[j] n + 3 ^ e * m
+'Collatz.Buchi.Paper.paper_lem_2_8' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_9_a : ∀ {R : ℕ → ℕ → Prop},
+  (∀ (x y z : ℕ), R x y → R y z → R x z) →
+    (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) →
+      ∀ (z J : ℕ), (∀ i < J, 2 < Collatz.Buchi.T^[i] z) → ∀ (j : ℕ), 1 ≤ j → j ≤ J → R (Collatz.Buchi.T^[j] z) z
+'Collatz.Buchi.Paper.paper_lem_2_9_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_2_9_b : ∀ {R : ℕ → ℕ → Prop},
+  (∀ (x y z : ℕ), R x y → R y z → R x z) →
+    ∀ {Φ : ℕ → ℕ},
+      (∀ (n : ℕ), 2 < n → R (Φ (Collatz.Buchi.T n)) (Φ n)) →
+        ∀ (a : ℕ), 2 ≤ a → ∀ (j : ℕ), 1 ≤ j → j ≤ a → R (Φ (Collatz.Buchi.T^[j] (2 ^ a - 1))) (Φ (2 ^ a - 1))
+'Collatz.Buchi.Paper.paper_lem_2_9_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_10_a : ∀ (u s r : ℕ),
+  Collatz.Buchi.AutoWF.gs u (s + r) = Collatz.Buchi.AutoWF.gs u s + u ^ s * Collatz.Buchi.AutoWF.gs u r
+'Collatz.Buchi.Paper.paper_lem_2_10_a' depends on axioms: [propext]
+Collatz.Buchi.Paper.paper_lem_2_10_a_ge : ∀ (u : ℕ), 1 ≤ u → ∀ (s : ℕ), s ≤ Collatz.Buchi.AutoWF.gs u s
+'Collatz.Buchi.Paper.paper_lem_2_10_a_ge' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_10_b : ∀ (u : ℕ),
+  u % 4 = 1 → ∀ (j : ℕ), ∃ w, w % 2 = 1 ∧ Collatz.Buchi.AutoWF.gs u (2 ^ j) = 2 ^ j * w
+'Collatz.Buchi.Paper.paper_lem_2_10_b' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_2_10_c : ∀ (u : ℕ),
+  u % 4 = 1 → ∀ (a b : ℕ), a % 2 = 1 → ∀ (M S0 : ℕ), ∃ s, S0 ≤ s ∧ 2 ^ M ∣ a * Collatz.Buchi.AutoWF.gs u s + b
+'Collatz.Buchi.Paper.paper_lem_2_10_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_1 : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+      Collatz.Buchi.GraphRecognizedBy k Φ M → ∀ (m : ℕ), (k.digits (Φ m)).length ≤ (k.digits m).length + Fintype.card σ
+'Collatz.Buchi.Paper.paper_lem_3_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_1_val : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k → Collatz.Buchi.GraphRecognizedBy k Φ M → ∀ (m : ℕ), Φ m < k ^ Fintype.card σ * (k * m + 1)
+'Collatz.Buchi.Paper.paper_lem_3_1_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_2_a : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+      Collatz.Buchi.GraphRecognizedBy k Φ M →
+        (∀ (B : ℕ), ∃ N, ∀ (n : ℕ), N ≤ n → B < Φ n) →
+          ∀ (m : ℕ), (k.digits m).length ≤ (k.digits (Φ m)).length + Fintype.card σ
+'Collatz.Buchi.Paper.paper_lem_3_2_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_2_b : ∀ {Φ : ℕ → ℕ},
+  (∀ (v : ℕ), (Φ ⁻¹' {v}).Finite) → ∀ (B : ℕ), ∃ N, ∀ (n : ℕ), N ≤ n → B < Φ n
+'Collatz.Buchi.Paper.paper_lem_3_2_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_2_b_val : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k →
+    Collatz.Buchi.GraphRecognizedBy k Φ M →
+      (∀ (v : ℕ), (Φ ⁻¹' {v}).Finite) → ∀ (m : ℕ), m < k ^ Fintype.card σ * (k * Φ m + 1)
+'Collatz.Buchi.Paper.paper_lem_3_2_b_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_3_3 : ∀ (f : ℕ → ℕ) (F : Finset ℕ) {c : ℕ},
+  1 ≤ c → ∀ {Φ : ℕ → ℕ}, (∀ n ∉ F, Φ (f n) < Φ n) → (∀ (n : ℕ), n ≤ c * f n) → ∀ (m : ℕ), m ≤ c ^ Φ m * F.sup id
+'Collatz.Buchi.Paper.paper_lem_3_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_3_4 : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k →
+    Collatz.Buchi.GraphRecognizedBy k Φ M →
+      ∀ (f : ℕ → ℕ) (F : Finset ℕ) {c : ℕ},
+        1 ≤ c →
+          (∀ n ∉ F, Φ (f n) < Φ n) →
+            (∀ (n : ℕ), n ≤ c * f n) →
+              ∀ (n j : ℕ),
+                (∀ i < j, f^[i] n ∉ F) → f^[j] n < k ^ Fintype.card σ * (k * (k ^ Fintype.card σ * (k * n + 1)) + 1)
+'Collatz.Buchi.Paper.paper_thm_3_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_3_5 : ∀ {σ : Type u_1} [Fintype σ] {k : ℕ} {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+  2 ≤ k → Collatz.Buchi.GraphRecognizedBy k Φ M → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n
+'Collatz.Buchi.Paper.paper_cor_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_3_5_direct : ∀ {σ : Type u_1} [Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+      Collatz.Buchi.GraphRecognizedBy k Φ M → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n
+'Collatz.Buchi.Paper.paper_cor_3_5_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_3_5_exists : ∀ {k : ℕ},
+  2 ≤ k → ∀ {Φ : ℕ → ℕ}, Collatz.Buchi.KRecognizable k Φ → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n
+'Collatz.Buchi.Paper.paper_cor_3_5_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_6_a : ∀ {k : ℕ}, 2 ≤ k → Collatz.Buchi.GraphRecognizedBy k id Collatz.Buchi.eqDFA
+'Collatz.Buchi.Paper.paper_lem_3_6_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_3_6_b : ∀ {k : ℕ},
+  2 ≤ k → Collatz.Buchi.RelRecognizedBy k (fun x1 x2 => x1 < x2) Collatz.Buchi.ltDFA
+'Collatz.Buchi.Paper.paper_lem_3_6_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_3_7 : ∀ {σ : Type u_1} {τ : Type u_2} [Fintype σ] [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+      Collatz.Buchi.GraphRecognizedBy k Φ M →
+        ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+          Collatz.Buchi.RelRecognizedBy k R N →
+            (∀ (x : ℕ), ¬R x x) →
+              (∀ (x y z : ℕ), R x y → R y z → R x z) →
+                (∀ (x : ℕ), {y | R y x}.Finite) → ¬∀ (n : ℕ), 2 < n → R (Φ (Collatz.Buchi.T n)) (Φ n)
+'Collatz.Buchi.Paper.paper_thm_3_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_3_8_b : ∀ {σ : Type u_1} [Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ {Φ : ℕ → ℕ} {M : DFA (ℕ × ℕ) σ},
+      Collatz.Buchi.GraphRecognizedBy k Φ M → ¬∀ (n : ℕ), 2 < n → Φ (Collatz.Buchi.T n) < Φ n
+'Collatz.Buchi.Paper.paper_cor_3_8_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_4_3 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.NoNeutral → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'')
+'Collatz.Buchi.Paper.paper_thm_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_4_3_halt : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.AllHalt → (g.CondA ↔ g.CondB) ∧ (g.CondB ↔ g.CondC) ∧ (g.CondA ↔ g.CondA') ∧ (g.CondA ↔ g.CondA'')
+'Collatz.Buchi.Paper.paper_thm_4_3_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_4_i : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.AllHalt → g.NoNeutral
+'Collatz.Buchi.Paper.paper_prop_4_4_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_4_ii : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  (∀ (s : Fin M) (β : Collatz.SyncDicho.Branch), g.br s = some β → 2 ≤ β.d) → g.NoNeutral
+'Collatz.Buchi.Paper.paper_prop_4_4_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_5 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  ¬g.NoNeutral → ¬∃ Φ F, ∀ (n : ℕ), g.Active n → n ∉ F → Φ (g.step n) < Φ n
+'Collatz.Buchi.Paper.paper_prop_4_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_6 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) (x : ℕ),
+  1 ≤ x →
+    ∀ {β : Collatz.SyncDicho.Branch}, g.br (g.cls x) = some β → ↑β.d * ↑(g.step x) = ↑β.A * ↑x + β.b ∧ 1 ≤ g.step x
+'Collatz.Buchi.Paper.paper_lem_4_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_6_edge : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) (x : ℕ),
+  g.Active x → g.ActiveClass (g.cls (g.step x)) → g.Edge (g.cls x) (g.cls (g.step x))
+'Collatz.Buchi.Paper.paper_lem_4_6_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_7_i : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) (L : ℕ) (p : ℕ → Fin M),
+  g.Walk L p →
+    ∃ r,
+      r ≡ ↑↑(p 0) [ZMOD ↑M] ∧ ∀ (x : ℕ), 1 ≤ x → ↑x ≡ r [ZMOD ↑(M * g.prodD L p)] → ∀ i ≤ L, g.cls (g.step^[i] x) = p i
+'Collatz.Buchi.Paper.paper_lem_4_7_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_7_i_pos : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) {L : ℕ} {p : ℕ → Fin M},
+  g.Walk L p → ∀ {x : ℕ}, 1 ≤ x → (∀ i ≤ L, g.cls (g.step^[i] x) = p i) → ∀ i ≤ L, 1 ≤ g.step^[i] x
+'Collatz.Buchi.Paper.paper_lem_4_7_i_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_7_i_active : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) {L : ℕ} {p : ℕ → Fin M},
+  g.Walk L p → ∀ {x : ℕ}, 1 ≤ x → (∀ i ≤ L, g.cls (g.step^[i] x) = p i) → ∀ i < L, g.Active (g.step^[i] x)
+'Collatz.Buchi.Paper.paper_lem_4_7_i_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_7_ii : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M) {L : ℕ} {p : ℕ → Fin M},
+  g.Walk L p →
+    ∀ {x x' : ℕ},
+      1 ≤ x →
+        1 ≤ x' →
+          (∀ i ≤ L, g.cls (g.step^[i] x) = p i) →
+            (∀ i ≤ L, g.cls (g.step^[i] x') = p i) →
+              ∀ n ≤ L, ↑(g.prodD n p) * (↑(g.step^[n] x') - ↑(g.step^[n] x)) = ↑(g.prodA n p) * (↑x' - ↑x)
+'Collatz.Buchi.Paper.paper_lem_4_7_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_8 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.CondA → g.CondB
+'Collatz.Buchi.Paper.paper_prop_4_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_4_9_i : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.CondAPres → g.CondB
+'Collatz.Buchi.Paper.paper_cor_4_9_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_4_9_ii : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.NoNeutral → (g.CondA ↔ g.CondAPres)
+'Collatz.Buchi.Paper.paper_cor_4_9_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_4_9_ii_affine : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.CondA'' → g.CondAPres
+'Collatz.Buchi.Paper.paper_cor_4_9_ii_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_4_10 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  (g.CondA ↔ g.NoExpanding ∧ g.NoNeutral) ∧
+    (g.CondA' ↔ g.NoExpanding ∧ g.NoNeutral) ∧
+      (g.CondA'' ↔ g.NoExpanding ∧ g.NoNeutral) ∧ (g.CondAPres ↔ g.NoExpanding ∧ g.NoNeutral)
+'Collatz.Buchi.Paper.paper_cor_4_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_11 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.CondB → g.CondC
+'Collatz.Buchi.Paper.paper_prop_4_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_12 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M),
+  g.NoExpanding →
+    g.NoNeutral →
+      ∃ a,
+        (∀ (s : Fin M), 1 ≤ a s) ∧
+          ∀ (s t : Fin M) (β : Collatz.SyncDicho.Branch), g.br s = some β → g.Edge s t → β.A * a t < β.d * a s
+'Collatz.Buchi.Paper.paper_lem_4_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_prop_4_13 : ∀ {M : ℕ} (g : Collatz.SyncDicho.FMap M), g.NoNeutral → g.CondC → g.CondA''
+'Collatz.Buchi.Paper.paper_prop_4_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_4_14 : ∀ {M k : ℕ} (hM : 0 < M),
+  2 ≤ k → ∀ (a c : Fin M → ℕ), Collatz.Buchi.KRecognizable k fun n => a ⟨n % M, ⋯⟩ * n + c ⟨n % M, ⋯⟩
+'Collatz.Buchi.Paper.paper_lem_4_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_5_1 : ∀ {τ : Type u_1} [Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_thm_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_a : ∀ (a b : ℤ),
+  b % 2 = 1 →
+    ∀ (t : ℕ),
+      2 ^ t * Collatz.Buchi.Drift2.num a b t =
+        3 ^ Collatz.Buchi.Drift2.q a b t * a + b * ↑(Collatz.Buchi.Drift2.S a b t)
+'Collatz.Buchi.Paper.paper_lem_5_3_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_b : ∀ (a b : ℤ) (t : ℕ),
+  Collatz.Buchi.Drift2.S a b (t + 1) =
+    if Collatz.Buchi.Drift2.odd a b t then 3 * Collatz.Buchi.Drift2.S a b t + 2 ^ t else Collatz.Buchi.Drift2.S a b t
+'Collatz.Buchi.Paper.paper_lem_5_3_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_b_le : ∀ (a b : ℤ) (t : ℕ),
+  Collatz.Buchi.Drift2.S a b t ≤ 3 ^ Collatz.Buchi.Drift2.q a b t * 2 ^ t
+'Collatz.Buchi.Paper.paper_lem_5_3_b_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_b_zero : ∀ (a b : ℤ) (t : ℕ),
+  Collatz.Buchi.Drift2.q a b t = 0 → Collatz.Buchi.Drift2.S a b t = 0
+'Collatz.Buchi.Paper.paper_lem_5_3_b_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_b_mod3 : ∀ (a b : ℤ) (t : ℕ),
+  1 ≤ Collatz.Buchi.Drift2.q a b t → ¬3 ∣ Collatz.Buchi.Drift2.S a b t
+'Collatz.Buchi.Paper.paper_lem_5_3_b_mod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_c : ∀ (b : ℤ) (i : ℕ), Collatz.Buchi.Drift2.num 0 b i = 0
+'Collatz.Buchi.Paper.paper_lem_5_3_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_c_q : ∀ (b : ℤ) (i : ℕ), Collatz.Buchi.Drift2.q 0 b i = 0
+'Collatz.Buchi.Paper.paper_lem_5_3_c_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_3_d : ∀ (a b : ℤ) (i m : ℕ),
+  Collatz.Buchi.Drift2.num a b (i + m) = Collatz.Buchi.Drift2.num (Collatz.Buchi.Drift2.num a b i) b m
+'Collatz.Buchi.Paper.paper_lem_5_3_d' does not depend on any axioms
+Collatz.Buchi.Paper.paper_lem_5_3_d_q : ∀ (a b : ℤ) (i m : ℕ),
+  Collatz.Buchi.Drift2.q a b (i + m) =
+    Collatz.Buchi.Drift2.q a b i + Collatz.Buchi.Drift2.q (Collatz.Buchi.Drift2.num a b i) b m
+'Collatz.Buchi.Paper.paper_lem_5_3_d_q' depends on axioms: [propext]
+Collatz.Buchi.Paper.paper_lem_5_3_d_mono : ∀ (a b : ℤ) {i t : ℕ},
+  i ≤ t → Collatz.Buchi.Drift2.q a b i ≤ Collatz.Buchi.Drift2.q a b t
+'Collatz.Buchi.Paper.paper_lem_5_3_d_mono' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_thm_5_4 : ∀ (a b : ℤ),
+  b % 2 = 1 →
+    0 < b →
+      ∀ (K : ℕ),
+        (∀ (i t : ℕ), i ≤ t → 3 ^ (Collatz.Buchi.Drift2.q a b t - Collatz.Buchi.Drift2.q a b i) ≤ K * 2 ^ (t - i)) →
+          (∀ (s t : ℕ), s < t → Collatz.Buchi.Drift2.num a b s ≠ Collatz.Buchi.Drift2.num a b t) → False
+'Collatz.Buchi.Paper.paper_thm_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_a : ∀ (b : ℤ),
+  b % 2 = 1 →
+    ∀ (J : ℕ) (A D : ℤ),
+      Collatz.Buchi.Drift2.num (A + 2 ^ J * D) b J =
+        Collatz.Buchi.Drift2.num A b J + 3 ^ Collatz.Buchi.Drift2.q A b J * D
+'Collatz.Buchi.Paper.paper_lem_5_5_a' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_b : ∀ (b : ℤ),
+  b % 2 = 1 →
+    ∀ (A D : ℤ) (E m : ℕ), m < E → (Collatz.Buchi.Drift2.odd (A + 2 ^ E * D) b m ↔ Collatz.Buchi.Drift2.odd A b m)
+'Collatz.Buchi.Paper.paper_lem_5_5_b' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_b_q : ∀ (b : ℤ),
+  b % 2 = 1 → ∀ (A D : ℤ) (E m : ℕ), m ≤ E → Collatz.Buchi.Drift2.q (A + 2 ^ E * D) b m = Collatz.Buchi.Drift2.q A b m
+'Collatz.Buchi.Paper.paper_lem_5_5_b_q' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_c : ∀ (b : ℤ),
+  b % 2 = 1 → ∀ (y : ℕ), Collatz.Buchi.Drift2.step b (b * ↑y) = b * ↑(Collatz.Buchi.T y)
+'Collatz.Buchi.Paper.paper_lem_5_5_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_c_num : ∀ (b : ℤ),
+  b % 2 = 1 → ∀ (y m : ℕ), Collatz.Buchi.Drift2.num (b * ↑y) b m = b * ↑(Collatz.Buchi.T^[m] y)
+'Collatz.Buchi.Paper.paper_lem_5_5_c_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_c_q : ∀ (b : ℤ),
+  b % 2 = 1 → ∀ (y m : ℕ), Collatz.Buchi.Drift2.q (b * ↑y) b m = Collatz.Buchi.Drift2.q (↑y) 1 m
+'Collatz.Buchi.Paper.paper_lem_5_5_c_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_5_c_nat : ∀ (y m : ℕ), Collatz.Buchi.Drift2.num (↑y) 1 m = ↑(Collatz.Buchi.T^[m] y)
+'Collatz.Buchi.Paper.paper_lem_5_5_c_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_6 : ∀ {σ : Type u_1} [inst : Fintype σ] {k : ℕ},
+  2 ≤ k →
+    ∀ (M : DFA (ℕ × ℕ) σ) {X Y : ℕ},
+      Collatz.Buchi.encPair k X Y ∈ M.accepts →
+        (k.digits Y).length + Fintype.card σ + 1 ≤ (k.digits X).length →
+          ∃ f l p P Bv Cv,
+            1 ≤ p ∧
+              p ≤ Fintype.card σ ∧
+                (k.digits X).length ≤ l + Fintype.card σ + 1 ∧
+                  0 < Cv ∧
+                    (∀ (t : ℕ), Collatz.Buchi.encPair k (f t) Y ∈ M.accepts) ∧
+                      f 1 = X ∧
+                        (∀ (t : ℕ),
+                            (k ^ p - 1) * f t + k ^ l * Bv =
+                              (k ^ p - 1) * P + k ^ (l + p * t) * (Bv + (k ^ p - 1) * Cv)) ∧
+                          ∀ (t : ℕ), k ^ (l + p * t) ≤ f t
+'Collatz.Buchi.Paper.paper_lem_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_7 : ∀ (C b : ℕ),
+  b % 2 = 1 →
+    ∀ (a : ℤ) (β₀ : ℕ),
+      0 < β₀ →
+        ∀ (g h : ℕ),
+          1 ≤ h →
+            ∀ (f : ℕ → ℕ),
+              (∀ (t : ℕ), ↑b * ↑(f t) = a + 2 ^ (g + h * t) * ↑β₀) →
+                (∀ (t : ℕ), 2 ^ (g + h * t) ≤ f t) →
+                  (∀ (t J : ℕ),
+                      (∀ m < J, 2 < Collatz.Buchi.T^[m] (f t)) →
+                        ∀ (i : ℕ),
+                          Collatz.Buchi.T^[i] (Collatz.Buchi.T^[J] (f t)) ≤ C * (Collatz.Buchi.T^[J] (f t) + 1)) →
+                    ∃ Q, 3 ^ Q ≤ b ∧ ∀ (t : ℕ), Collatz.Buchi.Drift2.q a (↑b) t ≤ Q
+'Collatz.Buchi.Paper.paper_lem_5_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_8 : ∀ {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) →
+            ∀ (C x : ℕ),
+              (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                ∀ (y : ℕ),
+                  R y x →
+                    ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                      3 ^ Collatz.Buchi.Drift2.q (↑y) 1 (e * (((2 ^ e).digits y).length - (Fintype.card τ + 1))) <
+                        (2 ^ e) ^ Fintype.card τ
+'Collatz.Buchi.Paper.paper_lem_5_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_9 : ∀ {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) →
+            ∀ (C x : ℕ),
+              (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                ∀ (KM : ℕ),
+                  (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                      ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                    ∀ (y : ℕ),
+                      R y x →
+                        ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                          ∀ (m : ℕ), Collatz.Buchi.T^[m] y ≤ (2 ^ e) ^ Fintype.card τ * (y + 1) + KM
+'Collatz.Buchi.Paper.paper_lem_5_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_10_a : ∀ {R : ℕ → ℕ → Prop},
+  WellFounded R → (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) → ∀ (z : ℕ), ∃ j, Collatz.Buchi.T^[j] z ≤ 2
+'Collatz.Buchi.Paper.paper_lem_5_10_a' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_10_b : ∀ {R : ℕ → ℕ → Prop},
+  WellFounded R → (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) → ∀ (z : ℕ), ∃ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ B
+'Collatz.Buchi.Paper.paper_lem_5_10_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_10_c : ∀ {R : ℕ → ℕ → Prop},
+  WellFounded R →
+    (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) → ∀ (M : ℕ), ∃ K, ∀ z ≤ M, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K
+'Collatz.Buchi.Paper.paper_lem_5_10_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_11 : ∀ {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) →
+            ∀ (KM : ℕ),
+              (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                  ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                ∀ (x : ℕ),
+                  (∀ (z : ℕ),
+                      R z x →
+                        ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ (2 * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM) * (z + 1)) →
+                    ∀ (i : ℕ), Collatz.Buchi.T^[i] x ≤ (2 * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM) * (x + 1)
+'Collatz.Buchi.Paper.paper_lem_5_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_5_12 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  3 ≤ k →
+    k % 2 = 1 →
+      ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+        Collatz.Buchi.RelRecognizedBy k R N →
+          (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_thm_5_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_5_13 : ∀ {τ : Type u_1} [inst : Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n) →
+            ∀ {z : ℕ}, {y | R y z}.Finite → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ k ^ Fintype.card τ * k * (z + 1)
+'Collatz.Buchi.Paper.paper_lem_5_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_5_14 : ∀ (C b : ℕ),
+  b % 2 = 1 →
+    ∀ (a : ℤ) (β₀ w : ℕ),
+      0 < β₀ →
+        3 ≤ w →
+          w % 2 = 1 →
+            ∀ (h : ℕ),
+              1 ≤ h →
+                ∀ (f : ℕ → ℕ),
+                  (∀ (t : ℕ), ↑b * ↑(f t) = a + 2 ^ (h * t) * (↑β₀ * ↑w ^ t)) →
+                    (∀ (t : ℕ), 2 ^ (h * t) ≤ f t) →
+                      (∀ (t J : ℕ),
+                          (∀ m < J, 2 < Collatz.Buchi.T^[m] (f t)) →
+                            ∀ (i : ℕ),
+                              Collatz.Buchi.T^[i] (Collatz.Buchi.T^[J] (f t)) ≤ C * (Collatz.Buchi.T^[J] (f t) + 1)) →
+                        False
+'Collatz.Buchi.Paper.paper_lem_5_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_5_15 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    k % 2 = 0 →
+      (¬∃ e, k = 2 ^ e) →
+        ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+          Collatz.Buchi.RelRecognizedBy k R N →
+            (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_thm_5_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_5_16 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) → WellFounded R → ¬∀ (n : ℕ), 2 < n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_thm_5_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_a : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) → ∀ {v : ℕ}, v ∉ D → 2 * Collatz.Buchi.T v = v
+'Collatz.Buchi.Paper.paper_lem_6_2_a' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_a_iter : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    ∀ (w s : ℕ), (∀ m < s, Collatz.Buchi.T^[m] w ∉ D) → ∀ m ≤ s, Collatz.Buchi.T^[m] w ≤ w
+'Collatz.Buchi.Paper.paper_lem_6_2_a_iter' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_2_b : ∀ (v : ℕ), Collatz.Buchi.T v ≤ 2 * v + 1
+'Collatz.Buchi.Paper.paper_lem_6_2_b' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_b_after : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    ∀ (w s : ℕ), (∀ (m : ℕ), 1 ≤ m → m < s → Collatz.Buchi.T^[m] w ∉ D) → Collatz.Buchi.T^[s] w ≤ 2 * w + 1
+'Collatz.Buchi.Paper.paper_lem_6_2_b_after' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_b_gap : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    ∀ (z s i : ℕ),
+      s ≤ i →
+        (∀ (m : ℕ), s < m → m < i → Collatz.Buchi.T^[m] z ∉ D) → Collatz.Buchi.T^[i] z ≤ 2 * Collatz.Buchi.T^[s] z + 1
+'Collatz.Buchi.Paper.paper_lem_6_2_b_gap' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_c : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) → ∀ (w : ℕ), 1 ≤ w → ∃ s, Collatz.Buchi.T^[s] w ∈ D
+'Collatz.Buchi.Paper.paper_lem_6_2_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_c_return : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) → ∀ (n : ℕ), 1 ≤ n → ∃ j, Collatz.Buchi.AutoWFAccAux.IsRet D n j
+'Collatz.Buchi.Paper.paper_lem_6_2_c_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_2_c_unique : ∀ {D : Set ℕ} {n j j' : ℕ},
+  Collatz.Buchi.AutoWFAccAux.IsRet D n j → Collatz.Buchi.AutoWFAccAux.IsRet D n j' → j = j'
+'Collatz.Buchi.Paper.paper_lem_6_2_c_unique' does not depend on any axioms
+@Collatz.Buchi.Paper.paper_lem_6_2_d : ∀ {D : Set ℕ} (z i : ℕ),
+  z ∈ D → ∃ s ≤ i, Collatz.Buchi.T^[s] z ∈ D ∧ ∀ (m : ℕ), s < m → m ≤ i → Collatz.Buchi.T^[m] z ∉ D
+'Collatz.Buchi.Paper.paper_lem_6_2_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_3 : ∀ (n : ℕ),
+  n % 2 = 1 →
+    Collatz.Buchi.AutoWFAccAux.IsRet {m | m % 2 = 1} n (padicValNat 2 (3 * n + 1)) ∧
+      Collatz.Buchi.T^[padicValNat 2 (3 * n + 1)] n = (3 * n + 1) / 2 ^ padicValNat 2 (3 * n + 1)
+'Collatz.Buchi.Paper.paper_lem_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_4 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ {D : Set ℕ} {c : ℕ},
+              (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+                (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                  ¬∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAcc.IsReturn D n j → R (Collatz.Buchi.T^[j] n) n
+'Collatz.Buchi.Paper.paper_thm_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_4_pow2 : ∀ {τ : Type u_1} [Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ {D : Set ℕ} {c : ℕ},
+              (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+                (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                  ¬∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAcc.IsReturn D n j → R (Collatz.Buchi.T^[j] n) n
+'Collatz.Buchi.Paper.paper_thm_6_4_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_4_odd : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  3 ≤ k →
+    k % 2 = 1 →
+      ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+        Collatz.Buchi.RelRecognizedBy k R N →
+          (∀ (x y z : ℕ), R x y → R y z → R x z) →
+            WellFounded R →
+              ∀ {D : Set ℕ} {c : ℕ},
+                (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+                  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                    ¬∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAcc.IsReturn D n j → R (Collatz.Buchi.T^[j] n) n
+'Collatz.Buchi.Paper.paper_thm_6_4_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_6_5 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R → ¬∀ (n : ℕ), n % 2 = 1 → 3 ≤ n → R (Collatz.Buchi.AutoWFAcc.syr n) n
+'Collatz.Buchi.Paper.paper_cor_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_6 : ∀ {τ : Type u_1} {k : ℕ} {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+  Collatz.Buchi.RelRecognizedBy k R N →
+    ∀ {D : Set ℕ} {c : ℕ},
+      (∀ (n : ℕ), n ∈ D ↔ n % 2 ^ c ∈ D) →
+        Collatz.Buchi.RelRecognizedBy k (fun y x => R y x ∧ y ∈ D ∧ x ∈ D)
+          (Collatz.Buchi.AutoWFAccAux.interH N (Collatz.Buchi.AutoWFAccAux.dDFA k c D))
+'Collatz.Buchi.Paper.paper_lem_6_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_7 : ∀ {D : Set ℕ} {R : ℕ → ℕ → Prop},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    (∀ (x y z : ℕ), R x y → R y z → R x z) →
+      (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+        ∀ (s z : ℕ),
+          z ∈ D → 1 ≤ s → Collatz.Buchi.T^[s] z ∈ D → (∀ m < s, 2 < Collatz.Buchi.T^[m] z) → R (Collatz.Buchi.T^[s] z) z
+'Collatz.Buchi.Paper.paper_lem_6_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_7_later : ∀ {D : Set ℕ} {R : ℕ → ℕ → Prop},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    (∀ (x y z : ℕ), R x y → R y z → R x z) →
+      (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+        ∀ {s z : ℕ}, z ∈ D → 1 ≤ s → Collatz.Buchi.T^[s] z ∈ D → 2 < Collatz.Buchi.T^[s] z → R (Collatz.Buchi.T^[s] z) z
+'Collatz.Buchi.Paper.paper_lem_6_7_later' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_8_a : ∀ {D : Set ℕ} {R : ℕ → ℕ → Prop},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    WellFounded R →
+      (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+        ∀ (z : ℕ), ∃ j, Collatz.Buchi.T^[j] z ≤ 2
+'Collatz.Buchi.Paper.paper_lem_6_8_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_8_b : (∀ (z : ℕ), ∃ j, Collatz.Buchi.T^[j] z ≤ 2) →
+  ∀ (z : ℕ), ∃ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ B
+'Collatz.Buchi.Paper.paper_lem_6_8_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_8_c : (∀ (z : ℕ), ∃ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ B) →
+  ∀ (M : ℕ), ∃ K, ∀ z ≤ M, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K
+'Collatz.Buchi.Paper.paper_lem_6_8_c' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_9 : ∀ {D : Set ℕ},
+  (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+    ∀ (C z : ℕ),
+      (∀ (s : ℕ),
+          Collatz.Buchi.T^[s] z ∈ D →
+            2 < Collatz.Buchi.T^[s] z →
+              ∀ (i : ℕ), Collatz.Buchi.T^[i] (Collatz.Buchi.T^[s] z) ≤ C * (Collatz.Buchi.T^[s] z + 1)) →
+        ∀ (J i : ℕ), Collatz.Buchi.T^[i] (Collatz.Buchi.T^[J] z) ≤ (C + 2) * (Collatz.Buchi.T^[J] z + 1)
+'Collatz.Buchi.Paper.paper_lem_6_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_10_a : ∀ {D : Set ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+            (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+              (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                ∀ (C x : ℕ),
+                  (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                    ∀ (y : ℕ),
+                      R y x →
+                        ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                          3 ^ Collatz.Buchi.Drift2.q (↑y) 1 (e * (((2 ^ e).digits y).length - (Fintype.card τ + 1))) <
+                            (2 ^ e) ^ Fintype.card τ
+'Collatz.Buchi.Paper.paper_lem_6_10_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_10_b : ∀ {D : Set ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+            (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+              (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                ∀ (C x : ℕ),
+                  (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                    ∀ (KM : ℕ),
+                      (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                          ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                        ∀ (y : ℕ),
+                          R y x →
+                            ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                              ∀ (m : ℕ), Collatz.Buchi.T^[m] y ≤ (2 ^ e) ^ Fintype.card τ * (y + 1) + KM
+'Collatz.Buchi.Paper.paper_lem_6_10_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_11 : ∀ {D : Set ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+            (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+              (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                ∀ (KM : ℕ),
+                  (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                      ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                    ∀ x ∈ D,
+                      (∀ (z : ℕ),
+                          R z x →
+                            ∀ (i : ℕ),
+                              Collatz.Buchi.T^[i] z ≤ (2 * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM) * (z + 1)) →
+                        ∀ (i : ℕ), Collatz.Buchi.T^[i] x ≤ (2 * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM) * (x + 1)
+'Collatz.Buchi.Paper.paper_lem_6_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_12 : ∀ {D : Set ℕ} {τ : Type u_1} [Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+              (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+                (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                  False
+'Collatz.Buchi.Paper.paper_lem_6_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_13 : ∀ {D : Set ℕ} {τ : Type u_1} [inst : Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+            (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+              ∀ {z : ℕ},
+                z ∈ D →
+                  {y | R y z}.Finite → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ (2 * k ^ Fintype.card τ * k + 2) * (z + 1)
+'Collatz.Buchi.Paper.paper_lem_6_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_14 : ∀ {D : Set ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+            (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+              (∀ (x : ℕ), {y | R y x}.Finite) → False
+'Collatz.Buchi.Paper.paper_lem_6_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_15 : ∀ {D : Set ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  3 ≤ k →
+    k % 2 = 1 →
+      ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+        Collatz.Buchi.RelRecognizedBy k R N →
+          (∀ (x y z : ℕ), R x y → R y z → R x z) →
+            WellFounded R →
+              (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+                  (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                    False
+'Collatz.Buchi.Paper.paper_lem_6_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_16 : ∀ {D : Set ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    k % 2 = 0 →
+      (¬∃ e, k = 2 ^ e) →
+        ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+          Collatz.Buchi.RelRecognizedBy k R N →
+            (∀ (x y z : ℕ), R x y → R y z → R x z) →
+              WellFounded R →
+                (∀ (n : ℕ), n % 2 = 1 → n ∈ D) →
+                  (∀ (y x : ℕ), R y x → y ∈ D ∧ x ∈ D) →
+                    (∀ n ∈ D, 2 < n → ∀ (j : ℕ), Collatz.Buchi.AutoWFAccAux.IsRet D n j → R (Collatz.Buchi.T^[j] n) n) →
+                      False
+'Collatz.Buchi.Paper.paper_lem_6_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_18 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ (B r : ℕ),
+              1 ≤ r →
+                ∃ x, (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) ∧ ∀ (d : ℕ), 1 ≤ d → d ≤ r → ¬R (Collatz.Buchi.T^[d] x) x
+'Collatz.Buchi.Paper.paper_thm_6_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_18_pow2 : ∀ {τ : Type u_1} [Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            ∀ (B r : ℕ),
+              1 ≤ r →
+                ∃ x, (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) ∧ ∀ (d : ℕ), 1 ≤ d → d ≤ r → ¬R (Collatz.Buchi.T^[d] x) x
+'Collatz.Buchi.Paper.paper_thm_6_18_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_thm_6_18_odd : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  3 ≤ k →
+    k % 2 = 1 →
+      ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+        Collatz.Buchi.RelRecognizedBy k R N →
+          (∀ (x y z : ℕ), R x y → R y z → R x z) →
+            WellFounded R →
+              ∀ (B r : ℕ),
+                1 ≤ r →
+                  ∃ x, (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) ∧ ∀ (d : ℕ), 1 ≤ d → d ≤ r → ¬R (Collatz.Buchi.T^[d] x) x
+'Collatz.Buchi.Paper.paper_thm_6_18_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_cor_6_19 : ∀ {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {R : ℕ → ℕ → Prop} {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R → ∀ (X0 : ℕ), ¬∀ (n : ℕ), X0 ≤ n → R (Collatz.Buchi.T n) n
+'Collatz.Buchi.Paper.paper_cor_6_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_20 : ∀ (j v : ℕ), Collatz.Buchi.T^[j] v + 1 ≤ 2 ^ j * (v + 1)
+'Collatz.Buchi.Paper.paper_lem_6_20' depends on axioms: [propext, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_20_r : ∀ (j r : ℕ), j ≤ r → ∀ (v : ℕ), Collatz.Buchi.T^[j] v + 1 ≤ 2 ^ r * (v + 1)
+'Collatz.Buchi.Paper.paper_lem_6_20_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_21 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ},
+  (∀ (x y z : ℕ), R x y → R y z → R x z) →
+    1 ≤ r →
+      (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+        ∀ (z J : ℕ), (∀ m ≤ J, B < Collatz.Buchi.T^[m] z) → ∃ s ≤ J, J < s + r ∧ (s = 0 ∨ R (Collatz.Buchi.T^[s] z) z)
+'Collatz.Buchi.Paper.paper_lem_6_21' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_22_a : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ},
+  WellFounded R →
+    (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+      ∀ (z : ℕ), ∃ j, Collatz.Buchi.T^[j] z < B + 1
+'Collatz.Buchi.Paper.paper_lem_6_22_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_22_b : ∀ (X0 : ℕ),
+  (∀ (z : ℕ), ∃ j, Collatz.Buchi.T^[j] z < X0) → ∀ (z : ℕ), ∃ K, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K
+'Collatz.Buchi.Paper.paper_lem_6_22_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+Collatz.Buchi.Paper.paper_lem_6_22_c : (∀ (z : ℕ), ∃ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ B) →
+  ∀ (M : ℕ), ∃ K, ∀ z ≤ M, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K
+'Collatz.Buchi.Paper.paper_lem_6_22_c' depends on axioms: [propext, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_23 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ},
+  (∀ (x y z : ℕ), R x y → R y z → R x z) →
+    1 ≤ r →
+      (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+        ∀ (K' : ℕ),
+          (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') →
+            ∀ (C z : ℕ),
+              (∀ (s : ℕ),
+                  s = 0 ∨ R (Collatz.Buchi.T^[s] z) z →
+                    ∀ (i : ℕ), Collatz.Buchi.T^[i] (Collatz.Buchi.T^[s] z) ≤ C * (Collatz.Buchi.T^[s] z + 1)) →
+                ∀ (J i : ℕ),
+                  Collatz.Buchi.T^[i] (Collatz.Buchi.T^[J] z) ≤ (C * 2 ^ r + K') * (Collatz.Buchi.T^[J] z + 1)
+'Collatz.Buchi.Paper.paper_lem_6_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_24_a : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          1 ≤ r →
+            (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+              ∀ (K' : ℕ),
+                (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') →
+                  ∀ (C x : ℕ),
+                    (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                      ∀ (y : ℕ),
+                        R y x →
+                          ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                            3 ^ Collatz.Buchi.Drift2.q (↑y) 1 (e * (((2 ^ e).digits y).length - (Fintype.card τ + 1))) <
+                              (2 ^ e) ^ Fintype.card τ
+'Collatz.Buchi.Paper.paper_lem_6_24_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_24_b : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          1 ≤ r →
+            (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+              ∀ (K' : ℕ),
+                (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') →
+                  ∀ (C x : ℕ),
+                    (∀ (z : ℕ), R z x → ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ C * (z + 1)) →
+                      ∀ (KM : ℕ),
+                        (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                            ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                          ∀ (y : ℕ),
+                            R y x →
+                              ((2 ^ e).digits x).length + Fintype.card τ + 1 ≤ ((2 ^ e).digits y).length →
+                                ∀ (m : ℕ), Collatz.Buchi.T^[m] y ≤ (2 ^ e) ^ Fintype.card τ * (y + 1) + KM
+'Collatz.Buchi.Paper.paper_lem_6_24_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_25 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [inst : Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          1 ≤ r →
+            (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+              ∀ (K' : ℕ),
+                (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') →
+                  ∀ (KM : ℕ),
+                    (∀ z ≤ (2 ^ e) ^ Fintype.card τ * ((2 ^ e) ^ (Fintype.card τ + 1) + 1),
+                        ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ KM) →
+                      ∀ (x : ℕ),
+                        (∀ (z : ℕ),
+                            R z x →
+                              ∀ (i : ℕ),
+                                Collatz.Buchi.T^[i] z ≤
+                                  (2 ^ r * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM + K') * (z + 1)) →
+                          ∀ (i : ℕ),
+                            Collatz.Buchi.T^[i] x ≤ (2 ^ r * (2 ^ e) ^ (2 * Fintype.card τ + 2) + KM + K') * (x + 1)
+'Collatz.Buchi.Paper.paper_lem_6_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_26 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [Fintype τ] {e : ℕ},
+  1 ≤ e →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy (2 ^ e) R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          WellFounded R →
+            1 ≤ r →
+              (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+                False
+'Collatz.Buchi.Paper.paper_lem_6_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_27 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [inst : Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          1 ≤ r →
+            (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+              ∀ (K' : ℕ),
+                (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') →
+                  ∀ {z : ℕ},
+                    {y | R y z}.Finite →
+                      ∀ (i : ℕ), Collatz.Buchi.T^[i] z ≤ (2 ^ r * k ^ Fintype.card τ * k + K') * (z + 1)
+'Collatz.Buchi.Paper.paper_lem_6_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_28 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    ∀ {N : DFA (ℕ × ℕ) τ},
+      Collatz.Buchi.RelRecognizedBy k R N →
+        (∀ (x y z : ℕ), R x y → R y z → R x z) →
+          1 ≤ r →
+            (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+              ∀ (K' : ℕ), (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') → (∀ (x : ℕ), {y | R y x}.Finite) → False
+'Collatz.Buchi.Paper.paper_lem_6_28' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_29 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  3 ≤ k →
+    k % 2 = 1 →
+      ∀ {N : DFA (ℕ × ℕ) τ},
+        Collatz.Buchi.RelRecognizedBy k R N →
+          (∀ (x y z : ℕ), R x y → R y z → R x z) →
+            WellFounded R →
+              1 ≤ r →
+                (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+                  ∀ (K' : ℕ), (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') → False
+'Collatz.Buchi.Paper.paper_lem_6_29' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Collatz.Buchi.Paper.paper_lem_6_30 : ∀ {R : ℕ → ℕ → Prop} {B r : ℕ} {τ : Type u_1} [Fintype τ] {k : ℕ},
+  2 ≤ k →
+    k % 2 = 0 →
+      (¬∃ e, k = 2 ^ e) →
+        ∀ {N : DFA (ℕ × ℕ) τ},
+          Collatz.Buchi.RelRecognizedBy k R N →
+            (∀ (x y z : ℕ), R x y → R y z → R x z) →
+              WellFounded R →
+                1 ≤ r →
+                  (∀ (x : ℕ), (∀ i ≤ r, B < Collatz.Buchi.T^[i] x) → ∃ d, 1 ≤ d ∧ d ≤ r ∧ R (Collatz.Buchi.T^[d] x) x) →
+                    ∀ (K' : ℕ), (∀ z ≤ B, ∀ (m : ℕ), Collatz.Buchi.T^[m] z ≤ K') → False
+'Collatz.Buchi.Paper.paper_lem_6_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+# exit status 0, 2026-12-21T08:56:19+09:00

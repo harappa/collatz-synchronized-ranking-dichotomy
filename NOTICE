@@ -1,0 +1,19 @@
+Lean 4 formalization accompanying "Synchronized rankings of generalized Collatz maps: a dichotomy, and a barrier for automatic well-founded orders in every base"
+Copyright 2026 Hiroyuki Nashida
+
+Lean 4 formalization and computations accompanying the preprint "Synchronized rankings of generalized Collatz maps: a dichotomy, and a barrier for automatic well-founded orders in every base" by Hiroyuki Nashida (2026). Licensed
+under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+
+This repository does not include any third-party file, and no file in it is derived from
+third-party code. The following work is fetched at build time; it is not redistributed here,
+and its own LICENSE and NOTICE files apply.
+
+1. Mathlib, https://github.com/leanprover-community/mathlib4, tag v4.34.1, and the Lean
+   packages it requires (pinned in lake-manifest.json). Mathlib is licensed under the Apache
+   License 2.0; the other packages are under their own licenses. Fetched by Lake.
+
+The scripts in computations/ are input for the theorem prover Walnut
+(https://github.com/Walnut-Theorem-Prover/Walnut, commit c3343cd54d75), which is not included
+and is not fetched by any file of this repository; Walnut is under its own license.

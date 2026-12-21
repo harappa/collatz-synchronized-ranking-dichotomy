@@ -1,0 +1,76 @@
+# 2026-12-21T01:16:30+09:00 $ (cat computations/walnut_map_g.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar   (Walnut commit c3343cd54d75, openjdk version "17.0.21.1" 2026-11-17)
+Welcome to Walnut v8.0-alpha! Type "help;" to see all available commands.
+Starting Walnut session: Session/2026_12_21_01_16_31/
+
+[Walnut]$ # Walnut script for Proposition 7.2 of the paper (base 2, most significant digit first).
+
+[Walnut]$ # Run from the Walnut directory:  (cat walnut_map_g.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar
+
+[Walnut]$ # Expected results, in order: TRUE x10, FALSE (lexdesc_neg).
+
+[Walnut]$ #
+
+[Walnut]$ # pow2: the powers of 2 (regular expression).
+
+[Walnut]$ # tone(a, b): b = 2^t(a) - 1, where t(a) is the number of trailing binary digits 1 of a (regular expression).
+
+[Walnut]$ # gg: the map g, g(2k) = k, g(4k+3) = 6k+5, and g(4k+1) = the least power of 2 greater than 4k+1.
+
+[Walnut]$ # lvl: the level theta (0 on powers of 2, 1 on the other numbers 4k+1, 2 on 4k+3, 3 on the other even numbers).
+
+[Walnut]$ # phi2: the second component phi (n on powers of 2, 0 on the other numbers 4k+1, 2^t(n) - 1 on 4k+3, n on the
+
+[Walnut]$ # other even numbers); the relation of descent compares (theta, phi) lexicographically.
+
+[Walnut]$ Set from brics:2 states - 13ms
+
+[Walnut]$ Set from brics:3 states - 3ms
+
+[Walnut]$ Converted from brics:2 states - 2ms
+
+[Walnut]$ Converted from brics:1 states - 0ms
+
+[Walnut]$ 
+[Walnut]$ # TRUE: gg, lvl and phi2 are graphs of functions defined for every n >= 1.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: sample values.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # TRUE: the descent (b), (theta, phi)(g(n)) < (theta, phi)(n) lexicographically for n >= 3.
+
+[Walnut]$ ____
+TRUE
+
+[Walnut]$ # FALSE: the existential sentence asserting a counterexample to (b).
+
+[Walnut]$ ____
+FALSE
+
+[Walnut]$
+# exit status 0, 2026-12-21T01:16:31+09:00

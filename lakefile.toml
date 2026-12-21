@@ -1,0 +1,16 @@
+name = "CollatzProof"
+defaultTargets = ["CollatzProof"]
+
+# Lean 4 formalization accompanying "Synchronized rankings of generalized Collatz maps: a dichotomy, and a barrier for automatic well-founded orders in every base" (Hiroyuki Nashida).
+# The only dependency is Mathlib, pinned to the tag v4.34.1.
+# The package name matches lake-manifest.json (the name of the source project).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.34.1"
+
+# All modules of CollatzProof/Buchi. The root module CollatzProof.Buchi.Paper imports all other files (through
+# CollatzProof.Buchi.All) and restates the results of the paper under their numbers (theorems paper_*).
+[[lean_lib]]
+name = "CollatzProof"
+globs = ["CollatzProof.Buchi.+"]

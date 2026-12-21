@@ -1,0 +1,46 @@
+# Walnut script for Propositions 7.1 and 7.3 of the paper (base 2, most significant digit first).
+# Run from the Walnut directory:  (cat walnut_maps_f_h.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar
+# Expected results, in order: TRUE x9, FALSE (fdesc_lt), FALSE (Tdesc_ordf), TRUE x5, FALSE (hdesc_lt), TRUE.
+#
+# Proposition 7.1. pbtau(n, p): p = 2^tau(n) for n >= 1, where tau(n) = nu_2(n + V_2(n)) (regular expression).
+# fmap: the map f, f(2k) = k, f(4k+3) = 6k+5, f(8k+1) = 4k+1, f(8k+5) = 4k+1.
+# tmap: the map T, T(2k) = k, T(2k+1) = 3k+2.
+# ordf: the relation of descent of f, y < x iff tau(y) < tau(x), or tau(y) = tau(x) and y < x (y, x >= 1).
+reg pbtau msd_2 msd_2 "([0,0]|[1,0])*[0,1][1,0][1,0]*[0,0]*";
+def fmap "(Ek a=2*k & b=k) | (Ek a=4*k+3 & b=6*k+5) | (Ek a=8*k+1 & b=4*k+1) | (Ek a=8*k+5 & b=4*k+1)";
+def tmap "(Ek a=2*k & b=k) | (Ek a=2*k+1 & b=3*k+2)";
+def ordf "Ep,q $pbtau(a,p) & $pbtau(b,q) & (p<q | (p=q & a<b))";
+# TRUE: pbtau is the graph of a function defined for every n >= 1.
+eval pbfun "An,p1,p2 ($pbtau(n,p1) & $pbtau(n,p2)) => p1=p2";
+eval pbtot "An (n>=1) => Ep $pbtau(n,p)";
+eval pb_ex "$pbtau(1,2) & $pbtau(4,8) & $pbtau(11,4) & $pbtau(7,8) & $pbtau(6,8) & $pbtau(5,2) & ~$pbtau(5,8)";
+# TRUE: fmap is the graph of a function defined for every n >= 1.
+eval ffun "An,m1,m2 ($fmap(n,m1) & $fmap(n,m2)) => m1=m2";
+eval ftot "An (n>=1) => Em $fmap(n,m)";
+eval f_ex "$fmap(3,5) & $fmap(9,5) & $fmap(13,5) & $fmap(1,1) & $fmap(2,1) & $fmap(7,11) & $fmap(11,17)";
+# TRUE: ordf is irreflexive and transitive.
+eval ordf_irr "An ~$ordf(n,n)";
+eval ordf_trans "Ax,y,z ($ordf(x,y) & $ordf(y,z)) => $ordf(x,z)";
+# TRUE: the descent (b), f(n) precedes n for n >= 3.
+eval fdesc "An,m (n>=3 & $fmap(n,m)) => $ordf(m,n)";
+# FALSE: f does not descend in the usual order (f(3) = 5).
+eval fdesc_lt "An,m (n>=3 & $fmap(n,m)) => m<n";
+# FALSE: T does not descend along ordf.
+eval Tdesc_ordf "An,m (n>=3 & $tmap(n,m)) => $ordf(m,n)";
+#
+# Proposition 7.3. hmap: the map h, h(2k) = k, h(2k+1) = 2k+2.
+# phih: the ranking Phi_h, Phi_h(2k) = 4k, Phi_h(2k+1) = 4k+5; ordh: y < x iff Phi_h(y) < Phi_h(x).
+def hmap "(Ek a=2*k & b=k) | (Ek a=2*k+1 & b=a+1)";
+def phih "(Ek a=2*k & b=2*a) | (Ek a=2*k+1 & b=2*a+3)";
+def ordh "Ep,q $phih(a,p) & $phih(b,q) & p<q";
+# TRUE: hmap and phih are functions defined for every n >= 1, and phih is injective.
+eval hfun "An,m1,m2 ($hmap(n,m1) & $hmap(n,m2)) => m1=m2";
+eval htot "An (n>=1) => Em $hmap(n,m)";
+eval phihfun "An,p1,p2 ($phih(n,p1) & $phih(n,p2)) => p1=p2";
+eval phihinj "An,m,p ($phih(n,p) & $phih(m,p)) => n=m";
+# TRUE: the descent (b), h(n) precedes n for n >= 3.
+eval hdesc "An,m (n>=3 & $hmap(n,m)) => $ordh(m,n)";
+# FALSE: h does not descend in the usual order (h(3) = 4).
+eval hdesc_lt "An,m (n>=3 & $hmap(n,m)) => m<n";
+# TRUE: h(n) <= n + 1 for n >= 1.
+eval hstep_bdd "An,m (n>=1 & $hmap(n,m)) => m<=n+1";

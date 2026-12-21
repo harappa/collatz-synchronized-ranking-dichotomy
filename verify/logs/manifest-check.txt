@@ -1,0 +1,31 @@
+# 2026-12-21T09:00:57+09:00 $ sha256sum -c MANIFEST.sha256
+./.gitignore: OK
+./CollatzProof/Buchi/All.lean: OK
+./CollatzProof/Buchi/AutoWF2e.lean: OK
+./CollatzProof/Buchi/AutoWF2eX0.lean: OK
+./CollatzProof/Buchi/AutoWFAcc.lean: OK
+./CollatzProof/Buchi/AutoWFEven.lean: OK
+./CollatzProof/Buchi/AutoWFOdd.lean: OK
+./CollatzProof/Buchi/AutoWFWindow.lean: OK
+./CollatzProof/Buchi/General.lean: OK
+./CollatzProof/Buchi/LemmaB.lean: OK
+./CollatzProof/Buchi/NonVacuous.lean: OK
+./CollatzProof/Buchi/Order.lean: OK
+./CollatzProof/Buchi/Paper.lean: OK
+./CollatzProof/Buchi/SyncDicho.lean: OK
+./CollatzProof/Buchi/SyncDichoNeutral.lean: OK
+./CollatzProof/Buchi/SyncDichoPres.lean: OK
+./LICENSE: OK
+./NOTICE: OK
+./README.md: OK
+./computations/logs/walnut_map_g.txt: OK
+./computations/logs/walnut_maps_f_h.txt: OK
+./computations/walnut_map_g.txt: OK
+./computations/walnut_maps_f_h.txt: OK
+./lake-manifest.json: OK
+./lakefile.toml: OK
+./lean-toolchain: OK
+./verify/Closure.lean: OK
+./verify/Probe.lean: OK
+./verify/check_axioms.py: OK
+# exit status 0, 2026-12-21T09:00:57+09:00

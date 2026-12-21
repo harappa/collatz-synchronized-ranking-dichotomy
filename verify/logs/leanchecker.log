@@ -1,0 +1,2 @@
+# 2026-12-21T08:56:24+09:00 $ taskset -c 0-63 lake env leanchecker --fresh CollatzProof.Buchi.Paper
+# exit status 0, 2026-12-21T09:00:57+09:00

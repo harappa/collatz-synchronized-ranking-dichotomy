@@ -1,0 +1,30 @@
+# Walnut script for Proposition 7.2 of the paper (base 2, most significant digit first).
+# Run from the Walnut directory:  (cat walnut_map_g.txt; printf 'exit;\n') | java -Xmx16g -jar target/Walnut-all.jar
+# Expected results, in order: TRUE x10, FALSE (lexdesc_neg).
+#
+# pow2: the powers of 2 (regular expression).
+# tone(a, b): b = 2^t(a) - 1, where t(a) is the number of trailing binary digits 1 of a (regular expression).
+# gg: the map g, g(2k) = k, g(4k+3) = 6k+5, and g(4k+1) = the least power of 2 greater than 4k+1.
+# lvl: the level theta (0 on powers of 2, 1 on the other numbers 4k+1, 2 on 4k+3, 3 on the other even numbers).
+# phi2: the second component phi (n on powers of 2, 0 on the other numbers 4k+1, 2^t(n) - 1 on 4k+3, n on the
+# other even numbers); the relation of descent compares (theta, phi) lexicographically.
+reg pow2 msd_2 "0*10*";
+reg tone msd_2 msd_2 "([0,0]|[1,0])*[0,0][1,1]*|[1,1]*";
+def gg "(Ek a=2*k & b=k) | (Ek a=4*k+3 & b=6*k+5) | ((Ek a=4*k+1) & $pow2(b) & b>a & (Az ($pow2(z) & z>a) => b<=z))";
+def lvl "($pow2(a) & b=0) | (~$pow2(a) & (Ek a=4*k+1) & b=1) | ((Ek a=4*k+3) & b=2) | (~$pow2(a) & (Ek a=2*k) & b=3)";
+def phi2 "($pow2(a) & b=a) | (~$pow2(a) & (Ek a=4*k+1) & b=0) | ((Ek a=4*k+3) & $tone(a,b)) | (~$pow2(a) & (Ek a=2*k) & b=a)";
+# TRUE: gg, lvl and phi2 are graphs of functions defined for every n >= 1.
+eval gtotal "An (n>=1) => Em $gg(n,m)";
+eval gfun "An,m1,m2 ($gg(n,m1) & $gg(n,m2)) => m1=m2";
+eval lvlfun "An,l1,l2 ($lvl(n,l1) & $lvl(n,l2)) => l1=l2";
+eval lvltot "An (n>=1) => El $lvl(n,l)";
+eval phifun "An,p1,p2 ($phi2(n,p1) & $phi2(n,p2)) => p1=p2";
+eval phitot "An (n>=1) => Ep $phi2(n,p)";
+# TRUE: sample values.
+eval tone_ex "$tone(11,3) & $tone(7,7) & $tone(4,0) & ~$tone(11,1)";
+eval g_ex "$gg(5,8) & $gg(9,16) & $gg(7,11) & $gg(6,3) & $gg(1,2) & ~$gg(5,16)";
+eval lvl_ex "$lvl(8,0) & $lvl(5,1) & $lvl(7,2) & $lvl(6,3) & $lvl(1,0)";
+# TRUE: the descent (b), (theta, phi)(g(n)) < (theta, phi)(n) lexicographically for n >= 3.
+eval lexdesc "An,m,l1,l2,p1,p2 (n>=3 & $gg(n,m) & $lvl(n,l1) & $lvl(m,l2) & $phi2(n,p1) & $phi2(m,p2)) => (l2<l1 | (l2=l1 & p2<p1))";
+# FALSE: the existential sentence asserting a counterexample to (b).
+eval lexdesc_neg "Ex,y,l1,l2,p1,p2 x>=3 & $gg(x,y) & $lvl(x,l1) & $lvl(y,l2) & $phi2(x,p1) & $phi2(y,p2) & ~(l2<l1 | (l2=l1 & p2<p1))";
