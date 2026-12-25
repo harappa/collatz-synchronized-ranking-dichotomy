@@ -1,4 +1,4 @@
-# 2026-12-21T08:53:03+09:00 $ taskset -c 0-63 lake exe cache get
+# 2026-12-24T20:51:11+09:00 $ taskset -c 11-21 lake exe cache get
 info: mathlib: cloning https://github.com/leanprover-community/mathlib4
 info: mathlib: checking out revision 'd13f23b723b8a846827a245b89c10fc7d3f11612'
 info: plausible: cloning https://github.com/leanprover-community/plausible
@@ -17,58 +17,96 @@ info: batteries: cloning https://github.com/leanprover-community/batteries
 info: batteries: checking out revision 'f2effa3d803fda822b1f97b806c47cf2adfbcbc2'
 info: Cli: cloning https://github.com/leanprover/lean4-cli
 info: Cli: checking out revision 'e92c9f15fdfacc8536f31cfb3b7ad26c3c8cd204'
-✔ [1/5] Built Cache.Cli (437ms)
-✔ [2/5] Built Cache.Lean (516ms)
-✔ [6/42] Built Cache.Cli:c.o (146ms)
-✔ [7/42] Built Cache.Lean:c.o (173ms)
-✔ [8/42] Built Cache.Env (470ms)
-✔ [9/42] Built Cache.Env:c.o (167ms)
-✔ [10/42] Built Cache.Infra (539ms)
-✔ [11/42] Built Batteries.Tactic.OpenPrivate (1.1s)
-✔ [12/42] Built Cache.Infra:c.o (227ms)
-✔ [13/42] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
-✔ [14/42] Built Cache.IO (1.7s)
-✔ [15/42] Built Cache.Hashing (949ms)
-✔ [16/42] Built Cache.Hashing:c.o (411ms)
-✔ [17/42] Built Cache.IO:c.o (1.5s)
-✔ [18/42] Built Cache.Requests (2.3s)
-✔ [19/42] Built Cache.Marker (761ms)
-✔ [20/42] Built Cache.Marker:c.o (128ms)
-✔ [21/42] Built Cache.Upload.Dest (847ms)
-✔ [22/42] Built Cache.Query (930ms)
-✔ [23/42] Built Cache.Upload.Dest:c.o (140ms)
-✔ [24/42] Built Cache.Query:c.o (306ms)
-✔ [25/42] Built Cache.Upload.Curl (827ms)
-✔ [26/42] Built Cache.Upload.Rclone (872ms)
-✔ [27/42] Built Cache.Requests:c.o (2.5s)
-✔ [28/42] Built Cache.Warning (907ms)
-✔ [29/42] Built Cache.Upload.Curl:c.o (212ms)
-✔ [30/42] Built Cache.Upload.Rclone:c.o (192ms)
-✔ [31/42] Built Cache.Warning:c.o (271ms)
-✔ [32/42] Built Cache.Upload.Azure (766ms)
-✔ [33/42] Built Cache.Upload.Azure:c.o (148ms)
-✔ [34/42] Built Cache.Upload.S3 (975ms)
-✔ [35/42] Built Cache.Upload.S3:c.o (312ms)
-✔ [36/42] Built Cache.Upload.Defs (788ms)
-✔ [37/42] Built Cache.Upload.Defs:c.o (158ms)
-✔ [38/42] Built Cache.Upload (728ms)
-✔ [39/42] Built Cache.Upload:c.o (129ms)
-✔ [40/42] Built Cache.Main (1.3s)
-✔ [41/42] Built Cache.Main:c.o (947ms)
-✔ [42/42] Built cache:exe (817ms)
+✔ [2/6] Built Cache.Cli (470ms)
+✔ [3/6] Built Cache.Lean (548ms)
+✔ [7/43] Built Cache.Cli:c.o (154ms)
+✔ [8/43] Built Cache.Lean:c.o (159ms)
+✔ [9/43] Built Cache.Env (469ms)
+✔ [10/43] Built Cache.Env:c.o (166ms)
+✔ [11/43] Built Batteries.Tactic.OpenPrivate (1.1s)
+✔ [12/43] Built Cache.Infra (887ms)
+✔ [13/43] Built Cache.Infra:c.o (226ms)
+✔ [14/43] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)
+✔ [15/43] Built Cache.IO (5.5s)
+✔ [16/43] Built Cache.Hashing (1.0s)
+✔ [17/43] Built Cache.Hashing:c.o (415ms)
+✔ [18/43] Built Cache.IO:c.o (1.5s)
+✔ [19/43] Built Cache.Requests (2.3s)
+✔ [20/43] Built Cache.Marker (761ms)
+✔ [21/43] Built Cache.Marker:c.o (126ms)
+✔ [22/43] Built Cache.Upload.Dest (876ms)
+✔ [23/43] Built Cache.Query (957ms)
+✔ [24/43] Built Cache.Upload.Dest:c.o (141ms)
+✔ [25/43] Built Cache.Query:c.o (289ms)
+✔ [26/43] Built Cache.Upload.Curl (821ms)
+✔ [27/43] Built Cache.Warning (862ms)
+✔ [28/43] Built Cache.Requests:c.o (2.6s)
+✔ [29/43] Built Cache.Upload.Curl:c.o (189ms)
+✔ [30/43] Built Cache.Warning:c.o (255ms)
+✔ [31/43] Built Cache.Upload.Azure (767ms)
+✔ [32/43] Built Cache.Upload.Azure:c.o (147ms)
+✔ [33/43] Built Cache.Upload.Rclone (3.5s)
+✔ [34/43] Built Cache.Upload.Rclone:c.o (189ms)
+✔ [35/43] Built Cache.Upload.S3 (973ms)
+✔ [36/43] Built Cache.Upload.S3:c.o (322ms)
+✔ [37/43] Built Cache.Upload.Defs (834ms)
+✔ [38/43] Built Cache.Upload.Defs:c.o (156ms)
+✔ [39/43] Built Cache.Upload (757ms)
+✔ [40/43] Built Cache.Upload:c.o (129ms)
+✔ [41/43] Built Cache.Main (1.3s)
+✔ [42/43] Built Cache.Main:c.o (964ms)
+✔ [43/43] Built cache:exe (901ms)
 Current branch: HEAD
 Using cache from origin: (some leanprover-community/mathlib4)
 Decompressing 8907 already-cached file(s) (1 already decompressed)
 No files to download
 Decompressed 8907 already-cached file(s)
-Completed successfully in 20502 ms!
-# exit status 0, 2026-12-21T08:55:13+09:00
-# 2026-12-21T08:55:13+09:00 $ taskset -c 0-63 lake build
-✔ [1948/1963] Built CollatzProof.Buchi.LemmaB (4.2s)
-✔ [1949/1963] Built CollatzProof.Buchi.NonVacuous (1.6s)
-✔ [1950/1963] Built CollatzProof.Buchi.General (2.2s)
-✔ [1951/1963] Built CollatzProof.Buchi.Order (2.8s)
-⚠ [1952/1963] Built CollatzProof.Buchi.SyncDicho (12s)
+Completed successfully in 9740 ms!
+# exit status 0, 2026-12-24T20:53:10+09:00
+# 2026-12-24T20:53:10+09:00 $ taskset -c 11-21 lake build
+✔ [8924/9615] Built CollatzProof.Buchi.R3.CFPump.Defs (1.7s)
+✔ [8925/9615] Built CollatzProof.Buchi.R3.CFPump.U_GEN (2.2s)
+✔ [8926/9615] Built CollatzProof.Buchi.LemmaB (4.3s)
+✔ [8927/9615] Built CollatzProof.Buchi.R3.H6.Statements (1.9s)
+✔ [8928/9615] Built CollatzProof.Buchi.NonVacuous (1.0s)
+✔ [8929/9615] Built CollatzProof.Buchi.R3.Z01.Statements (2.0s)
+✔ [8930/9615] Built CollatzProof.Buchi.R3.Z50.Statements (2.2s)
+✔ [8931/9615] Built CollatzProof.Buchi.General (2.4s)
+✔ [8932/9615] Built CollatzProof.Buchi.R3.CFPump.U_DICH (3.0s)
+⚠ [8933/9615] Built CollatzProof.Core.Defs (7.0s)
+warning: CollatzProof/Core/Defs.lean:20:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8934/9615] Built CollatzProof.Buchi.R3.Z50.Defs (1.8s)
+✔ [8935/9615] Built CollatzProof.Buchi.R3.Half.FailsH6 (2.2s)
+✔ [8936/9615] Built CollatzProof.Buchi.Order (4.2s)
+✔ [8937/9615] Built CollatzProof.Buchi.R3.Z03.Statements (4.9s)
+✔ [8938/9615] Built CollatzProof.Buchi.R3.H5.Statements (2.9s)
+✔ [8939/9615] Built CollatzProof.Buchi.R3.H3.Statements (2.9s)
+⚠ [8940/9615] Built CollatzProof.Buchi.R3.Half.Claims (3.2s)
+warning: CollatzProof/Buchi/R3/Half/Claims.lean:82:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Half/Claims.lean:87:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Half/Claims.lean:91:48: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [8941/9615] Built CollatzProof.Buchi.R3.Z01b.Statements (3.4s)
+✔ [8942/9615] Built CollatzProof.Buchi.R3.Y6A.Statements (3.0s)
+✔ [8943/9615] Built CollatzProof.Buchi.R3.OddNL.Statements (2.8s)
+✔ [8944/9615] Built CollatzProof.Buchi.R3.RatRd.Defs (10s)
+✔ [8945/9615] Built CollatzProof.Buchi.R3.Z01b.U_ZA (3.3s)
+⚠ [8946/9615] Built CollatzProof.Buchi.R3.Sanity2.SH5Check (3.0s)
+warning: CollatzProof/Buchi/R3/Sanity2/SH5Check.lean:94:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8947/9615] Built CollatzProof.Defs (8.0s)
+✔ [8948/9615] Built CollatzProof.Buchi.R3.Z01b.Defs (5.1s)
+✔ [8949/9615] Built CollatzProof.Buchi.R3.RatRd.Statements (7.4s)
+✔ [8950/9615] Built CollatzProof.Buchi.AutoWFOdd (15s)
+✔ [8951/9615] Built CollatzProof.Buchi.R3.Z01b.U_MPD (9.0s)
+✔ [8952/9615] Built CollatzProof.Fiber (9.5s)
+⚠ [8953/9615] Built CollatzProof.Buchi.R3.Z01b.U_TAUT (5.0s)
+warning: CollatzProof/Buchi/R3/Z01b/U_TAUT.lean:44:77: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8954/9615] Built CollatzProof.Buchi.R3.Z03.Defs (3.1s)
+✔ [8955/9615] Built CollatzProof.Buchi.R3.Y2U.U_Odd (5.5s)
+⚠ [8956/9615] Built CollatzProof.Buchi.SyncDicho (24s)
 warning: CollatzProof/Buchi/SyncDicho.lean:775:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: CollatzProof/Buchi/SyncDicho.lean:776:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: CollatzProof/Buchi/SyncDicho.lean:779:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
@@ -81,10 +119,27 @@ warning: CollatzProof/Buchi/SyncDicho.lean:808:16: `if_neg` has been deprecated:
 warning: CollatzProof/Buchi/SyncDicho.lean:1101:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: CollatzProof/Buchi/SyncDicho.lean:1115:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: CollatzProof/Buchi/SyncDicho.lean:1196:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-✔ [1953/1963] Built CollatzProof.Buchi.AutoWFOdd (13s)
-✔ [1954/1963] Built CollatzProof.Buchi.SyncDichoPres (2.5s)
-✔ [1955/1963] Built CollatzProof.Buchi.SyncDichoNeutral (2.4s)
-⚠ [1956/1963] Built CollatzProof.Buchi.AutoWF2e (11s)
+✔ [8957/9615] Built CollatzProof.Buchi.R3.Y6A.U_U2 (22s)
+✔ [8958/9615] Built CollatzProof.Buchi.R3.Z03.U_THM (9.0s)
+✔ [8959/9615] Built CollatzProof.Buchi.R3.Z03.U_AUT (9.1s)
+⚠ [8960/9615] Built CollatzProof.Buchi.R3.RatRd.U_ORB1 (15s)
+warning: CollatzProof/Buchi/R3/RatRd/U_ORB1.lean:57:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CollatzProof/Buchi/R3/RatRd/U_ORB1.lean:130:50: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.count_nil, pow_zero, one_mul, List.length_nil, Function.iterate_zero, id, parC_eq,
+    List.foldl_nil, Nat.cast_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8961/9615] Built CollatzProof.Buchi.R3.Z03.U_FAM (13s)
+✔ [8962/9615] Built CollatzProof.Buchi.R3.RatRd.U_RUN (19s)
+✔ [8963/9615] Built CollatzProof.Buchi.R3.Z03.U_BRIDGE (14s)
+✔ [8964/9615] Built CollatzProof.Buchi.SyncDichoPres (10s)
+✔ [8965/9615] Built CollatzProof.Buchi.R3.Y6A.U_U1 (11s)
+⚠ [8966/9615] Built CollatzProof.Buchi.AutoWF2e (23s)
 warning: CollatzProof/Buchi/AutoWF2e.lean:97:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: CollatzProof/Buchi/AutoWF2e.lean:97:29: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: CollatzProof/Buchi/AutoWF2e.lean:107:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
@@ -137,14 +192,1666 @@ warning: CollatzProof/Buchi/AutoWF2e.lean:550:10: `if_neg` has been deprecated: 
 warning: CollatzProof/Buchi/AutoWF2e.lean:565:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: CollatzProof/Buchi/AutoWF2e.lean:1393:0: 'autoWF_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CollatzProof/Buchi/AutoWF2e.lean:1394:0: 'autoWF_odd_or_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1957/1963] Built CollatzProof.Buchi.AutoWF2eX0 (8.1s)
+✔ [8967/9615] Built CollatzProof.M1.Defs (25s)
+✔ [8968/9615] Built CollatzProof.Buchi.R3.Z03.U_CHK (10s)
+⚠ [8969/9615] Built CollatzProof.Buchi.TopShort (28s)
+warning: CollatzProof/Buchi/TopShort.lean:518:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CollatzProof/Buchi/TopShort.lean:828:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CollatzProof/Buchi/TopShort.lean:1094:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8970/9615] Built CollatzProof.Buchi.SyncDichoNeutral (10s)
+✔ [8971/9615] Built CollatzProof.Buchi.R3.Y2U.U_Key (12s)
+✔ [8972/9615] Built CollatzProof.Buchi.R3.Z03.Main (11s)
+✔ [8973/9615] Built CollatzProof.Buchi.R3.TopFin.Statements (10s)
+✔ [8974/9615] Built CollatzProof.Buchi.R3.F7.Statements (11s)
+✔ [8975/9615] Built CollatzProof.Buchi.R3.F9ex.Statements (11s)
+✔ [8976/9615] Built CollatzProof.Buchi.TopShortCheck (14s)
+✔ [8977/9615] Built CollatzProof.Buchi.R3.F22a.Statements (14s)
+✔ [8978/9615] Built CollatzProof.Buchi.R3.H5.Defs (15s)
+✔ [8979/9615] Built CollatzProof.Buchi.R3.Y6A.U_U3 (23s)
+✔ [8980/9615] Built CollatzProof.Buchi.R3.F7.Defs (7.1s)
+✔ [8981/9615] Built CollatzProof.Buchi.R3.F22a.Defs (5.1s)
+⚠ [8982/9615] Built CollatzProof.Buchi.R3.RatRd.U_CYC (34s)
+warning: CollatzProof/Buchi/R3/RatRd/U_CYC.lean:136:59: This simp argument is unused:
+  Nat.sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.add_sub_cancel, hc0, add_zero, hz0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [8983/9615] Built CollatzProof.Buchi.AutoWF2eX0 (29s)
 info: CollatzProof/Buchi/AutoWF2eX0.lean:401:0: 'Collatz.Buchi.autoWF_pow2_X0' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [1958/1963] Built CollatzProof.Buchi.AutoWFEven (11s)
+✔ [8984/9615] Built CollatzProof.Buchi.R3.RatRd.U_CASEB (55s)
+✔ [8985/9615] Built CollatzProof.Buchi.R3.R5A.Statements (15s)
+✔ [8986/9615] Built CollatzProof.Buchi.R3.Y6A.Main (11s)
+✔ [8987/9615] Built CollatzProof.Buchi.R3.F3.Statements (15s)
+✔ [8988/9615] Built CollatzProof.Buchi.R3.H1.Statements (18s)
+✔ [8989/9615] Built CollatzProof.Buchi.R3.OddNL.Defs (15s)
+ℹ [8990/9615] Built CollatzProof.Buchi.AutoWFEven (36s)
 info: CollatzProof/Buchi/AutoWFEven.lean:417:0: 'Collatz.Buchi.autoWF_even' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: CollatzProof/Buchi/AutoWFEven.lean:418:0: 'Collatz.Buchi.autoWF_all' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [1959/1963] Built CollatzProof.Buchi.AutoWFAcc (6.2s)
-✔ [1960/1963] Built CollatzProof.Buchi.AutoWFWindow (5.6s)
-✔ [1961/1963] Built CollatzProof.Buchi.All (1.8s)
-✔ [1962/1963] Built CollatzProof.Buchi.Paper (3.2s)
-Build completed successfully (1963 jobs).
-# exit status 0, 2026-12-21T08:56:16+09:00
+✔ [8991/9615] Built CollatzProof.Buchi.R3.F9ex.Main (18s)
+✔ [8992/9615] Built CollatzProof.Buchi.R3.F7.U9 (12s)
+✔ [8993/9615] Built CollatzProof.Buchi.R3.TopFin.Pump (21s)
+⚠ [8994/9615] Built CollatzProof.Buchi.R3.H5.U_U0 (19s)
+warning: CollatzProof/Buchi/R3/H5/U_U0.lean:331:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U0.lean:378:52: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8995/9615] Built CollatzProof.Buchi.R3.F22a.U_CONV (15s)
+⚠ [8996/9615] Built CollatzProof.Buchi.R3.H5.U_U3 (20s)
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:55:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:59:50: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:49:33: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:113:33: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:144:60: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:146:28: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:147:14: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:205:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:206:55: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:282:52: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:336:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U3.lean:337:62: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8997/9615] Built CollatzProof.Buchi.R3.H5.U_U1a (20s)
+✔ [8998/9615] Built CollatzProof.Buchi.R3.F7.U0 (17s)
+✔ [8999/9615] Built CollatzProof.Buchi.R3.F22a.U_TW2A (16s)
+✔ [9000/9615] Built CollatzProof.Buchi.R3.F22a.U_TW3 (16s)
+✔ [9001/9615] Built CollatzProof.Buchi.R3.F22a.U_TW2B (18s)
+✔ [9002/9615] Built CollatzProof.Buchi.R3.F3.Defs (8.5s)
+✔ [9003/9615] Built CollatzProof.Buchi.R3.F7.U10 (20s)
+✔ [9004/9615] Built CollatzProof.Buchi.R3.F12.Statements (10s)
+✔ [9005/9615] Built CollatzProof.Buchi.R3.F7.U2 (5.0s)
+✔ [9006/9615] Built CollatzProof.Buchi.R3.H1h.Statements (12s)
+✔ [9007/9615] Built CollatzProof.Buchi.R3.F22a.U_TW1 (23s)
+✔ [9008/9615] Built CollatzProof.Buchi.R3.F7.U1 (7.9s)
+⚠ [9009/9615] Built CollatzProof.Buchi.R3.H5.U_U2 (29s)
+warning: CollatzProof/Buchi/R3/H5/U_U2.lean:347:27: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H5/U_U2.lean:347:42: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9010/9615] Built CollatzProof.Buchi.R3.TopFin.Main (16s)
+✔ [9011/9615] Built CollatzProof.Buchi.R3.F8a.Statements (19s)
+⚠ [9012/9615] Built CollatzProof.Buchi.R3.H5.U_U1b (13s)
+warning: CollatzProof/Buchi/R3/H5/U_U1b.lean:93:61: Variable name `hcan` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcan
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9013/9615] Built CollatzProof.Buchi.R3.F3.U_CMP (20s)
+✔ [9014/9615] Built CollatzProof.Buchi.R3.Y2U.U_Even (19s)
+✔ [9015/9615] Built CollatzProof.Buchi.R3.OddNL.U_CH (22s)
+⚠ [9016/9615] Built CollatzProof.Buchi.R3.OddNL.U_OA (19s)
+warning: CollatzProof/Buchi/R3/OddNL/U_OA.lean:126:68: Variable name `hvR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hvR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9017/9615] Built CollatzProof.Buchi.R3.F7.U4 (12s)
+✔ [9018/9615] Built CollatzProof.Buchi.R3.F12.Defs (14s)
+✔ [9019/9615] Built CollatzProof.Buchi.R3.OddNL.U_CF (24s)
+✔ [9020/9615] Built CollatzProof.Buchi.R3.F3.U_SPL (18s)
+✔ [9021/9615] Built CollatzProof.Buchi.R3.OddNL.U_CD (26s)
+✔ [9022/9615] Built CollatzProof.Buchi.R3.H7.Statements (16s)
+✔ [9023/9615] Built CollatzProof.Buchi.AutoWFAcc (26s)
+✔ [9024/9615] Built CollatzProof.Buchi.R3.F7.U5 (22s)
+⚠ [9025/9615] Built CollatzProof.Buchi.R3.F3.U_CAR (22s)
+warning: CollatzProof/Buchi/R3/F3/U_CAR.lean:14:43: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F3/U_CAR.lean:16:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F3/U_CAR.lean:78:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F3/U_CAR.lean:81:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F3/U_CAR.lean:64:28: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9026/9615] Built CollatzProof.Buchi.R3.F8a.Defs (18s)
+⚠ [9027/9615] Built CollatzProof.Buchi.R3.H5.U_U4 (23s)
+warning: CollatzProof/Buchi/R3/H5/U_U4.lean:128:44: Variable name `hev` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hev
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9028/9615] Built CollatzProof.Buchi.R3.Y2U.U_GAut (18s)
+✔ [9029/9615] Built CollatzProof.Buchi.R3.OddNL.U_OT (20s)
+✔ [9030/9615] Built CollatzProof.Buchi.R3.TopFin.Sanity (22s)
+✔ [9031/9615] Built CollatzProof.Buchi.R3.Sanity2.SH7Check (13s)
+⚠ [9032/9615] Built CollatzProof.Buchi.R3.RatRd.U_BLK (49s)
+warning: CollatzProof/Buchi/R3/RatRd/U_BLK.lean:91:66: Variable name `hd0q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd0q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9033/9615] Built CollatzProof.Buchi.R3.H6.Defs (16s)
+✔ [9034/9615] Built CollatzProof.Buchi.R3.F12.F0C (19s)
+⚠ [9035/9615] Built CollatzProof.Buchi.R3.H5.U_U6 (30s)
+warning: CollatzProof/Buchi/R3/H5/U_U6.lean:68:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U6.lean:73:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U6.lean:104:58: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H5/U_U6.lean:108:58: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9036/9615] Built CollatzProof.Buchi.R3.PB.Statements (17s)
+⚠ [9037/9615] Built CollatzProof.Buchi.R3.F12.F0A (22s)
+warning: CollatzProof/Buchi/R3/F12/F0A.lean:25:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F12/F0A.lean:120:5: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/F12/F0A.lean:137:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9038/9615] Built CollatzProof.Buchi.R3.F12.F0B (22s)
+warning: CollatzProof/Buchi/R3/F12/F0B.lean:323:58: Variable name `hnb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9039/9615] Built CollatzProof.Buchi.R3.F8a.U_TSPL (12s)
+✔ [9040/9615] Built CollatzProof.Buchi.R3.F3.U_PIG (20s)
+✔ [9041/9615] Built CollatzProof.Buchi.R3.F7.U3 (37s)
+✔ [9042/9615] Built CollatzProof.Buchi.R3.OddNL.U_CC (24s)
+✔ [9043/9615] Built CollatzProof.Buchi.R3.F22a.U_TWA (14s)
+⚠ [9044/9615] Built CollatzProof.Buchi.R3.H5.U_U5b (35s)
+warning: CollatzProof/Buchi/R3/H5/U_U5b.lean:91:63: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H5/U_U5b.lean:91:76: Variable name `hkp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9045/9615] Built CollatzProof.Buchi.AutoWFWindow (28s)
+✔ [9046/9615] Built CollatzProof.Buchi.R3.H6.U_ES (11s)
+✔ [9047/9615] Built CollatzProof.Buchi.R3.Z01.Defs (12s)
+✔ [9048/9615] Built CollatzProof.Buchi.R3.H6.U_ORD (14s)
+✔ [9049/9615] Built CollatzProof.Buchi.R3.H6.U_TM (16s)
+✔ [9050/9615] Built CollatzProof.Buchi.R3.H6.U_ZW (17s)
+✔ [9051/9615] Built CollatzProof.Buchi.TimeVarying (61s)
+⚠ [9052/9615] Built CollatzProof.Buchi.R3.F3.U_BAND (9.0s)
+warning: CollatzProof/Buchi/R3/F3/U_BAND.lean:30:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: CollatzProof/Buchi/R3/F3/U_BAND.lean:31:10: `Nat.le_digits_len_le` has been deprecated: Use `Nat.le_length_digits_le` instead
+warning: CollatzProof/Buchi/R3/F3/U_BAND.lean:28:31: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9053/9615] Built CollatzProof.Buchi.All (11s)
+✔ [9054/9615] Built CollatzProof.Buchi.R3.F12.F1A (19s)
+✔ [9055/9615] Built CollatzProof.Buchi.R3.Sanity2.SH3Check (12s)
+✔ [9056/9615] Built CollatzProof.Buchi.R3.H6.U_NC (12s)
+✔ [9057/9615] Built CollatzProof.Buchi.R3.F56.Statements (13s)
+⚠ [9058/9615] Built CollatzProof.Buchi.R3.Z50.U_ORB (14s)
+warning: CollatzProof/Buchi/R3/Z50/U_ORB.lean:109:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9059/9615] Built CollatzProof.Buchi.R3.F12.F0D (45s)
+⚠ [9060/9615] Built CollatzProof.Buchi.R3.OddNL.U_OW (16s)
+warning: CollatzProof/Buchi/R3/OddNL/U_OW.lean:49:42: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/OddNL/U_OW.lean:49:74: Variable name `htR` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _htR
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9061/9615] Built CollatzProof.Buchi.R3.Z01.U_MQ (14s)
+✔ [9062/9615] Built CollatzProof.Buchi.R3.H6.U_ENC (12s)
+✔ [9063/9615] Built CollatzProof.Buchi.R3.RatRd.U_CORE (31s)
+⚠ [9064/9615] Built CollatzProof.Buchi.R3.H5.U_U5a (59s)
+warning: CollatzProof/Buchi/R3/H5/U_U5a.lean:403:77: Variable name `hodd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hodd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9065/9615] Built CollatzProof.Buchi.R3.Z01.U_DM (18s)
+warning: CollatzProof/Buchi/R3/Z01/U_DM.lean:91:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.dm_le_maxlen`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CollatzProof/Buchi/R3/Z01/U_DM.lean:120:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.ml_mono_lt`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9066/9615] Built CollatzProof.Buchi.R3.Z01.U_Runs (19s)
+warning: CollatzProof/Buchi/R3/Z01/U_Runs.lean:257:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.outFrom_length`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CollatzProof/Buchi/R3/Z01/U_Runs.lean:263:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.outFrom_append`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CollatzProof/Buchi/R3/Z01/U_Runs.lean:269:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.outFrom_stream`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9067/9615] Built CollatzProof.Buchi.TimeVaryingCheck (14s)
+✔ [9068/9615] Built CollatzProof.Buchi.R3.F7.U6 (49s)
+⚠ [9069/9615] Built CollatzProof.Buchi.R3.F8a.U_ETA (43s)
+warning: CollatzProof/Buchi/R3/F8a/U_ETA.lean:24:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F8a/U_ETA.lean:25:10: `Nat.le_digits_len_le` has been deprecated: Use `Nat.le_length_digits_le` instead
+warning: CollatzProof/Buchi/R3/F8a/U_ETA.lean:130:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F8a/U_ETA.lean:132:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9070/9615] Built CollatzProof.Buchi.R3.Z01.U_Q2 (22s)
+✔ [9071/9615] Built CollatzProof.Buchi.R3.Z01.U_PrimRoot (23s)
+✔ [9072/9615] Built CollatzProof.Buchi.R3.H6.U_BALL (15s)
+✔ [9073/9615] Built CollatzProof.Buchi.R3.F7.U7 (6.8s)
+✔ [9074/9615] Built CollatzProof.Buchi.Paper (18s)
+✔ [9075/9615] Built CollatzProof.Buchi.R3.H4.Statements (18s)
+⚠ [9076/9615] Built CollatzProof.Buchi.R3.Z01b.U_RUNS (9.1s)
+warning: CollatzProof/Buchi/R3/Z01b/U_RUNS.lean:127:33: `if_false` has been deprecated: Use `ite_false` instead
+✔ [9077/9615] Built CollatzProof.Buchi.R3.F3.U_WAIT (21s)
+✔ [9078/9615] Built CollatzProof.Buchi.R3.Z01.U_CM2 (28s)
+✔ [9079/9615] Built CollatzProof.Buchi.R3.F56.UI (18s)
+✔ [9080/9615] Built CollatzProof.Buchi.R3.F56.UA (20s)
+✔ [9081/9615] Built CollatzProof.Buchi.R3.H8.Statements (22s)
+✔ [9082/9615] Built CollatzProof.Buchi.R3.Z01.U_CM1 (14s)
+✔ [9083/9615] Built CollatzProof.Buchi.R3.F8a.U_TPIG (15s)
+✔ [9084/9615] Built CollatzProof.Buchi.R3.Z01b.U_DMC (19s)
+✔ [9085/9615] Built CollatzProof.Buchi.R3.H6.U_PUMP (22s)
+✔ [9086/9615] Built CollatzProof.Buchi.R3.F56.UB (26s)
+✔ [9087/9615] Built CollatzProof.Buchi.R3.Z01.U_Climb (20s)
+✔ [9088/9615] Built CollatzProof.Buchi.R3.H5.U_U5c (22s)
+✔ [9089/9615] Built CollatzProof.Buchi.R3.F56.UF (29s)
+✔ [9090/9615] Built CollatzProof.Buchi.R3.F7.U8 (71s)
+✔ [9091/9615] Built CollatzProof.Buchi.R3.PsiEx.Statements (14s)
+✔ [9092/9615] Built CollatzProof.Buchi.R3.F34.Statements (23s)
+✔ [9093/9615] Built CollatzProof.Buchi.R3.OddNL.U_OK (27s)
+✔ [9094/9615] Built CollatzProof.Buchi.R3.LexMax.Statements (17s)
+✔ [9095/9615] Built CollatzProof.Buchi.R3.Z01b.U_K8 (170s)
+✔ [9096/9615] Built CollatzProof.Buchi.R3.Z01.U_MLam (28s)
+✔ [9097/9615] Built CollatzProof.Buchi.R3.Z01.U_Lam (24s)
+✔ [9098/9615] Built CollatzProof.Buchi.R3.Sanity2.SH8Check (13s)
+✔ [9099/9615] Built CollatzProof.Buchi.R3.H6.U_LEN (9.9s)
+⚠ [9100/9615] Built CollatzProof.Buchi.R3.Z01b.U_FREG (21s)
+warning: CollatzProof/Buchi/R3/Z01b/U_FREG.lean:127:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_FREG.lean:129:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_FREG.lean:133:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_FREG.lean:213:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_FREG.lean:257:26: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9101/9615] Built CollatzProof.Buchi.R3.H8.Defs (9.0s)
+✔ [9102/9615] Built CollatzProof.Buchi.R3.H4.Defs (23s)
+⚠ [9103/9615] Built CollatzProof.Buchi.R3.Z01b.U_EXP (24s)
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:55:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:57:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:74:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:19: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:19: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:19: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:19: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:76:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:78:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:91:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_EXP.lean:93:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [9104/9615] Built CollatzProof.Buchi.R3.Z01b.U_RES (15s)
+warning: CollatzProof/Buchi/R3/Z01b/U_RES.lean:53:40: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_RES.lean:60:51: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_RES.lean:61:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9105/9615] Built CollatzProof.Buchi.R3.F3.U_LLOG (26s)
+✔ [9106/9615] Built CollatzProof.Buchi.R3.Z01b.U_DECa (20s)
+✔ [9107/9615] Built CollatzProof.Buchi.R3.PM2aX1.Statements (20s)
+✔ [9108/9615] Built CollatzProof.Buchi.R3.Wide.Statements (19s)
+✔ [9109/9615] Built CollatzProof.Buchi.R3.F56.UCD (32s)
+✔ [9110/9615] Built CollatzProof.Buchi.R3.RatRd.U_ORB2 (53s)
+✔ [9111/9615] Built CollatzProof.Buchi.R3.Extra.MfullRT (29s)
+✔ [9112/9615] Built CollatzProof.Buchi.R3.F7.Main (31s)
+⚠ [9113/9615] Built CollatzProof.Buchi.R3.Z01b.U_P3R (34s)
+warning: CollatzProof/Buchi/R3/Z01b/U_P3R.lean:122:21: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3R.lean:152:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+✔ [9114/9615] Built CollatzProof.Buchi.R3.H5.U_U7 (33s)
+✔ [9115/9615] Built CollatzProof.Buchi.R3.F22a.U_LWA (34s)
+✔ [9116/9615] Built CollatzProof.Buchi.R3.PsiEx.Arith (31s)
+✔ [9117/9615] Built CollatzProof.Buchi.R3.OddNL.U_OM (26s)
+✔ [9118/9615] Built CollatzProof.Buchi.R3.H4.U_U15k (23s)
+✔ [9119/9615] Built CollatzProof.Buchi.R3.H8.U_SPLIT (25s)
+✔ [9120/9615] Built CollatzProof.Buchi.R3.H6.U_MAIN (28s)
+✔ [9121/9615] Built CollatzProof.Buchi.R3.H8.U_AUX (29s)
+✔ [9122/9615] Built CollatzProof.Buchi.R3.H4.U_U4 (28s)
+⚠ [9123/9615] Built CollatzProof.Buchi.R3.LexMax.AffPos (32s)
+warning: CollatzProof/Buchi/R3/LexMax/AffPos.lean:94:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9124/9615] Built CollatzProof.Buchi.R3.H4.U_U2a (28s)
+✔ [9125/9615] Built CollatzProof.Buchi.R3.H4.U_U11s (30s)
+⚠ [9126/9615] Built CollatzProof.Buchi.R3.H4.U_U1 (31s)
+warning: CollatzProof/Buchi/R3/H4/U_U1.lean:92:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H4/U_U1.lean:142:81: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9127/9615] Built CollatzProof.Buchi.R3.H4.U_U7 (31s)
+✔ [9128/9615] Built CollatzProof.Buchi.R3.H4.U_U3 (31s)
+✔ [9129/9615] Built CollatzProof.Buchi.R3.F56.UH (44s)
+✔ [9130/9615] Built CollatzProof.Buchi.R3.Z01b.U_DECb (28s)
+✔ [9131/9615] Built CollatzProof.Buchi.R3.F34.Z16Seg (42s)
+✔ [9132/9615] Built CollatzProof.Buchi.R3.H8.U_WHIT (37s)
+⚠ [9133/9615] Built CollatzProof.Buchi.R3.F56.UE (55s)
+warning: CollatzProof/Buchi/R3/F56/UE.lean:18:66: Variable name `hRD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hRD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9134/9615] Built CollatzProof.Buchi.R3.Z01.U_CM4 (50s)
+⚠ [9135/9615] Built CollatzProof.Buchi.R3.Z01b.U_P3T (35s)
+warning: CollatzProof/Buchi/R3/Z01b/U_P3T.lean:40:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3T.lean:353:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9136/9615] Built CollatzProof.Buchi.R3.H4.U_U2b (9.5s)
+✔ [9137/9615] Built CollatzProof.Buchi.R3.F56.Asm6 (25s)
+✔ [9138/9615] Built CollatzProof.Buchi.R3.Z01.U_Win (68s)
+✔ [9139/9615] Built CollatzProof.Buchi.R3.SRUp.Statements (13s)
+✔ [9140/9615] Built CollatzProof.Buchi.R3.F34.AccWin (50s)
+✔ [9141/9615] Built CollatzProof.Buchi.R3.R5A.U_U0 (22s)
+✔ [9142/9615] Built CollatzProof.Buchi.R3.H6.U_MSB (20s)
+✔ [9143/9615] Built CollatzProof.Buchi.R3.Z01.U_MNon (49s)
+✔ [9144/9615] Built CollatzProof.Buchi.R3.PsiEx.Machine (24s)
+✔ [9145/9615] Built CollatzProof.Buchi.R3.H4.U_U12 (17s)
+✔ [9146/9615] Built CollatzProof.Buchi.R3.OddNL.Main (24s)
+✔ [9147/9615] Built CollatzProof.Buchi.R3.F34.TopSeg (56s)
+⚠ [9148/9615] Built CollatzProof.Buchi.R3.F34.Order (54s)
+warning: CollatzProof/Buchi/R3/F34/Order.lean:179:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:196:12: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:254:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:302:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:293:26: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/F34/Order.lean:385:48: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:386:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:386:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:389:56: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:390:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:390:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:486:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:496:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:497:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:677:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:697:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:698:16: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F34/Order.lean:806:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9149/9615] Built CollatzProof.Buchi.R3.Z01b.DecFull (16s)
+⚠ [9150/9615] Built CollatzProof.Buchi.R3.H4.U_U5 (23s)
+warning: CollatzProof/Buchi/R3/H4/U_U5.lean:248:5: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9151/9615] Built CollatzProof.Buchi.R3.H4.U_U15a (20s)
+✔ [9152/9615] Built CollatzProof.Buchi.R3.H8.U_CLIMB (26s)
+✔ [9153/9615] Built CollatzProof.Buchi.R3.H4.U_U11a (21s)
+⚠ [9154/9615] Built CollatzProof.Buchi.R3.F56.Asm5 (17s)
+warning: CollatzProof/Buchi/R3/F56/Asm5.lean:19:28: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9155/9615] Built CollatzProof.Buchi.R3.R5E.Defs (10s)
+✔ [9156/9615] Built CollatzProof.Buchi.R3.H6.Main (10s)
+✔ [9157/9615] Built CollatzProof.Buchi.R3.C.Statements (7.4s)
+⚠ [9158/9615] Built CollatzProof.Buchi.R3.Z50.U_BASEW (13s)
+warning: CollatzProof/Buchi/R3/Z50/U_BASEW.lean:77:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9159/9615] Built CollatzProof.Buchi.R3.Z01b.U_K6 (234s)
+⚠ [9160/9615] Built CollatzProof.Buchi.R3.Z01b.U_P3Sb (22s)
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sb.lean:28:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sb.lean:31:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sb.lean:33:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sb.lean:37:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sb.lean:96:17: This simp argument is unused:
+  Prod.mk_add_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hbdef]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9161/9615] Built CollatzProof.Buchi.R3.Z01b.U_P3Sa (23s)
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:58:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:64:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:113:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:118:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:152:67: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:413:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:432:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:460:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CollatzProof/Buchi/R3/Z01b/U_P3Sa.lean:563:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [9162/9615] Built CollatzProof.Buchi.R3.H5.U_U7n (39s)
+✔ [9163/9615] Built CollatzProof.Buchi.R3.PsiEx.Main (14s)
+✔ [9164/9615] Built CollatzProof.Buchi.R3.LexMax.Defs (13s)
+✔ [9165/9615] Built CollatzProof.Buchi.R3.Z01b.U_K4 (240s)
+✔ [9166/9615] Built CollatzProof.Buchi.R3.R5A.U_U1 (23s)
+✔ [9167/9615] Built CollatzProof.Buchi.R3.H5.Main (7.5s)
+✔ [9168/9615] Built CollatzProof.Buchi.R3.F34.Sanity (18s)
+✔ [9169/9615] Built CollatzProof.Buchi.R3.Y2U.Statements (19s)
+✔ [9170/9615] Built CollatzProof.Buchi.R3.H2.Statements (20s)
+✔ [9171/9615] Built CollatzProof.Buchi.R3.RatRd.Main (53s)
+✔ [9172/9615] Built CollatzProof.Buchi.R3.C.Main (13s)
+✔ [9173/9615] Built CollatzProof.Buchi.R3.R5N.Statements (17s)
+⚠ [9174/9615] Built CollatzProof.Buchi.R3.G1.DescRetUniv (22s)
+warning: CollatzProof/Buchi/R3/G1/DescRetUniv.lean:50:29: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9175/9615] Built CollatzProof.Buchi.R3.H4.U_U14 (22s)
+✔ [9176/9615] Built CollatzProof.Buchi.R3.Z50.U_BASES (14s)
+✔ [9177/9615] Built CollatzProof.Buchi.R3.H1.Defs (25s)
+✔ [9178/9615] Built CollatzProof.Buchi.R3.LexMax.U_B4a (12s)
+✔ [9179/9615] Built CollatzProof.Buchi.R3.H3.Defs (26s)
+⚠ [9180/9615] Built CollatzProof.Buchi.R3.F12.F0E (116s)
+warning: CollatzProof/Buchi/R3/F12/F0E.lean:275:5: Variable name `hω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9181/9615] Built CollatzProof.Buchi.R3.R5A.U_U2 (12s)
+✔ [9182/9615] Built CollatzProof.Buchi.R3.R5E.Statements (26s)
+✔ [9183/9615] Built CollatzProof.Buchi.R3.LexMax.U_A1b (18s)
+✔ [9184/9615] Built CollatzProof.Buchi.R3.PM2aX1.U_TOPA (31s)
+✔ [9185/9615] Built CollatzProof.Buchi.R3.H4.U_U6 (34s)
+✔ [9186/9615] Built CollatzProof.Buchi.R3.LexMax.U_B3 (23s)
+✔ [9187/9615] Built CollatzProof.Buchi.R3.Z50.U_PUMP (28s)
+✔ [9188/9615] Built CollatzProof.Buchi.R3.LexMax.U_A1a (24s)
+✔ [9189/9615] Built CollatzProof.Buchi.R3.Q5ORD.Statements (18s)
+✔ [9190/9615] Built CollatzProof.Buchi.R3.R5N.HYP (18s)
+✔ [9191/9615] Built CollatzProof.Buchi.R3.Y2U.U_Main (22s)
+✔ [9192/9615] Built CollatzProof.Buchi.R3.R5E.U_GR1 (11s)
+✔ [9193/9615] Built CollatzProof.Buchi.R3.H2.Defs (21s)
+✔ [9194/9615] Built CollatzProof.Buchi.R3.TransCh.Statements (23s)
+⚠ [9195/9615] Built CollatzProof.Buchi.R3.R5E.U_E4A (12s)
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:50:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:82:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:86:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:93:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:96:56: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:102:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:111:30: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:127:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:175:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_E4A.lean:207:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9196/9615] Built CollatzProof.Buchi.R3.H4.U_U15b (41s)
+✔ [9197/9615] Built CollatzProof.Buchi.R3.QStar.Statements (22s)
+✔ [9198/9615] Built CollatzProof.Buchi.R3.R5A.U_U3 (13s)
+✔ [9199/9615] Built CollatzProof.Buchi.R3.F12.F1B2 (17s)
+✔ [9200/9615] Built CollatzProof.Buchi.R3.CFPump.Statements (23s)
+✔ [9201/9615] Built CollatzProof.Buchi.R3.H3.U_AUT (19s)
+✔ [9202/9615] Built CollatzProof.Buchi.R3.H1.U_U0 (21s)
+✔ [9203/9615] Built CollatzProof.Buchi.R3.R5E.U_KAC (17s)
+✔ [9204/9615] Built CollatzProof.Buchi.R3.R5E.U_GAR (17s)
+✔ [9205/9615] Built CollatzProof.Buchi.R3.R5E.U_COB (17s)
+⚠ [9206/9615] Built CollatzProof.Buchi.R3.Z01.U_Trap (58s)
+warning: CollatzProof/Buchi/R3/Z01/U_Trap.lean:227:0: automatically included section variable(s) unused in theorem `Collatz.Buchi.R3.Z01.count_good`:
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9207/9615] Built CollatzProof.Buchi.R3.LexMax.U_B2 (35s)
+⚠ [9208/9615] Built CollatzProof.Buchi.R3.R5N.U_DRIFT2 (27s)
+warning: CollatzProof/Buchi/R3/R5N/U_DRIFT2.lean:41:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5N/U_DRIFT2.lean:88:63: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9209/9615] Built CollatzProof.Buchi.R3.SRUp.U_NUM (59s)
+⚠ [9210/9615] Built CollatzProof.Buchi.R3.R5N.U_DRIFT1 (29s)
+warning: CollatzProof/Buchi/R3/R5N/U_DRIFT1.lean:53:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5N/U_DRIFT1.lean:64:55: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5N/U_DRIFT1.lean:84:55: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9211/9615] Built CollatzProof.Buchi.R3.R5N.U_WORD (31s)
+✔ [9212/9615] Built CollatzProof.Buchi.R3.H3.U_B (26s)
+⚠ [9213/9615] Built CollatzProof.Buchi.R3.Half.Holds (32s)
+warning: CollatzProof/Buchi/R3/Half/Holds.lean:215:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9214/9615] Built CollatzProof.Buchi.R3.H3.U_L1 (28s)
+✔ [9215/9615] Built CollatzProof.Buchi.R3.R5N.U_BLOCK (33s)
+✔ [9216/9615] Built CollatzProof.Buchi.R3.LexMax.U_B4b (30s)
+✔ [9217/9615] Built CollatzProof.Buchi.R3.H2.U_E2 (15s)
+✔ [9218/9615] Built CollatzProof.Buchi.R3.ChainDio.Statements (15s)
+⚠ [9219/9615] Built CollatzProof.Buchi.R3.Z50.U_CNT2 (20s)
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:50:110: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:50:110: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:50:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:153:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:163:70: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:183:66: Unused tactic linter: `omega` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:183:66: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Z50/U_CNT2.lean:207:13: `if_true` has been deprecated: Use `ite_true` instead
+✔ [9220/9615] Built CollatzProof.Buchi.R3.H4.U_U9 (14s)
+⚠ [9221/9615] Built CollatzProof.Buchi.R3.H2.U_A1 (16s)
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:99:63: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:102:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:115:63: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:119:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:124:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:124:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:125:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:125:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:131:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:131:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:132:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:132:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:188:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:190:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:192:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A1.lean:194:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9222/9615] Built CollatzProof.Buchi.R3.Z41.Statements (19s)
+✔ [9223/9615] Built CollatzProof.Buchi.R3.LexMax.U_B1a (45s)
+✔ [9224/9615] Built CollatzProof.Buchi.R3.F28b.Statements (16s)
+✔ [9225/9615] Built CollatzProof.Buchi.R3.H2.U_F (21s)
+✔ [9226/9615] Built CollatzProof.Buchi.R3.PM2aX1.U_ORB (29s)
+✔ [9227/9615] Built CollatzProof.Buchi.R3.Z50.U_SELF (28s)
+✔ [9228/9615] Built CollatzProof.Buchi.R3.H2.U_E1 (23s)
+✔ [9229/9615] Built CollatzProof.Buchi.R3.TransCh.U_Tools (24s)
+✔ [9230/9615] Built CollatzProof.Buchi.R3.H2.U_D1a (25s)
+✔ [9231/9615] Built CollatzProof.Buchi.R3.R5E.U_ST (37s)
+⚠ [9232/9615] Built CollatzProof.Buchi.R3.R5E.U_REV1 (37s)
+warning: CollatzProof/Buchi/R3/R5E/U_REV1.lean:45:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_REV1.lean:75:20: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_REV1.lean:113:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_REV1.lean:126:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_REV1.lean:183:65: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9233/9615] Built CollatzProof.Buchi.R3.Z01b.U_REG (23s)
+✔ [9234/9615] Built CollatzProof.Buchi.R3.TransCh.U_ChainA (28s)
+✔ [9235/9615] Built CollatzProof.Buchi.R3.F12.F2 (45s)
+⚠ [9236/9615] Built CollatzProof.Buchi.R3.R5N.U_CVX (20s)
+warning: CollatzProof/Buchi/R3/R5N/U_CVX.lean:85:63: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9237/9615] Built CollatzProof.Buchi.R3.Q5UB.Statements (35s)
+✔ [9238/9615] Built CollatzProof.Buchi.R3.H2.U_G (33s)
+✔ [9239/9615] Built CollatzProof.Buchi.R3.Z01.U_MainL (30s)
+✔ [9240/9615] Built CollatzProof.Buchi.R3.H1.U_U1 (32s)
+✔ [9241/9615] Built CollatzProof.Buchi.R3.SRUp.Defs (23s)
+✔ [9242/9615] Built CollatzProof.Buchi.R3.TransCh.U_Mat23 (36s)
+✔ [9243/9615] Built CollatzProof.Buchi.R3.H3.U_L2 (24s)
+✔ [9244/9615] Built CollatzProof.Buchi.R3.R5A.U_U4 (35s)
+⚠ [9245/9615] Built CollatzProof.Buchi.R3.Z50.U_FAM (14s)
+warning: CollatzProof/Buchi/R3/Z50/U_FAM.lean:65:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [9246/9615] Built CollatzProof.Buchi.R3.Half.PwDicho (20s)
+✔ [9247/9615] Built CollatzProof.Buchi.R3.F28a.Statements (22s)
+✔ [9248/9615] Built CollatzProof.Buchi.R3.H4.U_U13 (23s)
+✔ [9249/9615] Built CollatzProof.Buchi.R3.F28b.U_ShadowX (22s)
+⚠ [9250/9615] Built CollatzProof.Buchi.R3.F56.UG (95s)
+warning: CollatzProof/Buchi/R3/F56/UG.lean:598:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F56/UG.lean:598:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F56/UG.lean:599:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F56/UG.lean:599:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9251/9615] Built CollatzProof.Buchi.R3.LexMax.U_A1c (44s)
+✔ [9252/9615] Built CollatzProof.Buchi.R3.QStar.Common (27s)
+✔ [9253/9615] Built CollatzProof.Buchi.R3.R5E.U_REV2 (18s)
+✔ [9254/9615] Built CollatzProof.Buchi.R3.H3.LexPre (24s)
+✔ [9255/9615] Built CollatzProof.Buchi.R3.H3.U_C5 (33s)
+⚠ [9256/9615] Built CollatzProof.Buchi.R3.H2.U_A2 (30s)
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:63:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:80:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:82:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:82:20: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:87:33: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:88:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:90:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:111:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:123:39: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:163:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:169:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:169:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:175:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:175:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:175:47: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:181:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:181:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_A2.lean:181:47: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9257/9615] Built CollatzProof.Buchi.R3.R5E.U_ABS1 (21s)
+✔ [9258/9615] Built CollatzProof.Buchi.R3.TransCh.U_ChainB (18s)
+⚠ [9259/9615] Built CollatzProof.Buchi.R3.R5E.U_E0 (21s)
+warning: CollatzProof/Buchi/R3/R5E/U_E0.lean:226:58: Variable name `hval` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hval
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5E/U_E0.lean:278:58: Variable name `hval` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hval
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9260/9615] Built CollatzProof.Buchi.R3.R5E.U_BUP (42s)
+warning: CollatzProof/Buchi/R3/R5E/U_BUP.lean:38:36: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_BUP.lean:141:18: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9261/9615] Built CollatzProof.Buchi.R3.R5N.U_O1 (16s)
+✔ [9262/9615] Built CollatzProof.Buchi.R3.H2.U_D1b (22s)
+✔ [9263/9615] Built CollatzProof.Buchi.R3.Z41.U_RATIO (31s)
+✔ [9264/9615] Built CollatzProof.Buchi.R3.Z01b.U_FIN (22s)
+⚠ [9265/9615] Built CollatzProof.Buchi.R3.F12.F1B1 (67s)
+warning: CollatzProof/Buchi/R3/F12/F1B1.lean:237:5: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/F12/F1B1.lean:239:82: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9266/9615] Built CollatzProof.Buchi.R3.F28b.U_Basic (35s)
+warning: CollatzProof/Buchi/R3/F28b/U_Basic.lean:205:53: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9267/9615] Built CollatzProof.Buchi.R3.TransCh.U_Count (25s)
+✔ [9268/9615] Built CollatzProof.Buchi.R3.Z41.U_PROB (39s)
+✔ [9269/9615] Built CollatzProof.Buchi.R3.H1.U_U7 (53s)
+✔ [9270/9615] Built CollatzProof.Buchi.R3.R5E.U_POLY1 (32s)
+✔ [9271/9615] Built CollatzProof.Buchi.R3.R5A.U_U5 (21s)
+✔ [9272/9615] Built CollatzProof.Buchi.R3.H1.U_U2 (22s)
+✔ [9273/9615] Built CollatzProof.Buchi.R3.Z41.U_GF (42s)
+✔ [9274/9615] Built CollatzProof.Buchi.R3.LexMax.U_B1b (43s)
+✔ [9275/9615] Built CollatzProof.Buchi.R3.F56.Main (22s)
+✔ [9276/9615] Built CollatzProof.Buchi.R3.F28b.Defs (45s)
+✔ [9277/9615] Built CollatzProof.Buchi.R3.H3.U_K (25s)
+✔ [9278/9615] Built CollatzProof.Buchi.R3.ChainDio.U_P3core (38s)
+✔ [9279/9615] Built CollatzProof.Buchi.R3.F28a.U_GOOD (27s)
+✔ [9280/9615] Built CollatzProof.Buchi.R3.H4.Main (30s)
+✔ [9281/9615] Built CollatzProof.Buchi.R3.R5E.U_TC (43s)
+⚠ [9282/9615] Built CollatzProof.Buchi.R3.LexMax.U_W1 (54s)
+warning: CollatzProof/Buchi/R3/LexMax/U_W1.lean:57:36: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9283/9615] Built CollatzProof.Buchi.R3.Z41.U_Z3 (16s)
+✔ [9284/9615] Built CollatzProof.Buchi.R3.H1.U_U3 (37s)
+✔ [9285/9615] Built CollatzProof.Buchi.R3.R5E.U_HK1 (26s)
+✔ [9286/9615] Built CollatzProof.Buchi.R3.Z41.U_Z1 (18s)
+✔ [9287/9615] Built CollatzProof.Buchi.R3.ChainDio.U_P23core (49s)
+⚠ [9288/9615] Built CollatzProof.Buchi.R3.H2.U_B (27s)
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:113:54: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:127:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:127:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:127:52: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:136:14: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:136:33: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:136:52: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:146:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:146:31: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:155:60: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:155:79: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_B.lean:156:4: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9289/9615] Built CollatzProof.Buchi.R3.F28b.U_RunCount (45s)
+✔ [9290/9615] Built CollatzProof.Buchi.R3.H1.U_U5 (38s)
+⚠ [9291/9615] Built CollatzProof.Buchi.R3.QStar.Unif (31s)
+warning: CollatzProof/Buchi/R3/QStar/Unif.lean:76:21: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/QStar/Unif.lean:76:39: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+✔ [9292/9615] Built CollatzProof.Buchi.R3.TransCh.U_Exc (28s)
+✔ [9293/9615] Built CollatzProof.Buchi.R3.LexMax.U_L1 (59s)
+✔ [9294/9615] Built CollatzProof.Buchi.R3.R5E.U_BIRK (29s)
+✔ [9295/9615] Built CollatzProof.Buchi.R3.SRUp.U_MQ (40s)
+✔ [9296/9615] Built CollatzProof.Buchi.R3.H2.U_D2 (30s)
+✔ [9297/9615] Built CollatzProof.Buchi.R3.PM2aX1.U_SEGL (56s)
+✔ [9298/9615] Built CollatzProof.Buchi.R3.ChainDio.U_DioA (51s)
+✔ [9299/9615] Built CollatzProof.Buchi.R3.H3.U_P (17s)
+✔ [9300/9615] Built CollatzProof.Buchi.R3.Z41.U_ENT (64s)
+✔ [9301/9615] Built CollatzProof.Buchi.R3.F28b.U_Step (30s)
+✔ [9302/9615] Built CollatzProof.Buchi.R3.F28b.U_Dense (31s)
+⚠ [9303/9615] Built CollatzProof.Buchi.R3.Z41.U_PAIR (37s)
+warning: CollatzProof/Buchi/R3/Z41/U_PAIR.lean:210:79: Variable name `hD` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hD
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [9304/9615] Built CollatzProof.Buchi.R3.F56.Sanity (24s)
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:800:0: 'Collatz.Buchi.R3.F56.Sanity.base0_rec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:801:0: 'Collatz.Buchi.R3.F56.Sanity.base0_recTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:802:0: 'Collatz.Buchi.R3.F56.Sanity.HD_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:803:0: 'Collatz.Buchi.R3.F56.Sanity.typeT1_top_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:804:0: 'Collatz.Buchi.R3.F56.Sanity.needs_auto_of_collatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:805:0: 'Collatz.Buchi.R3.F56.Sanity.needs_trans_of_collatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:806:0: 'Collatz.Buchi.R3.F56.Sanity.thm1_noWF_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:807:0: 'Collatz.Buchi.R3.F56.Sanity.btopGen_noWF_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:808:0: 'Collatz.Buchi.R3.F56.Sanity.thm3_drop_both_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:809:0: 'Collatz.Buchi.R3.F56.Sanity.thm2_drop_both_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:810:0: 'Collatz.Buchi.R3.F56.Sanity.btopGen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:811:0: 'Collatz.Buchi.R3.F56.Sanity.thm2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:812:0: 'Collatz.Buchi.R3.F56.Sanity.thm2_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:813:0: 'Collatz.Buchi.R3.F56.Sanity.wtop_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:814:0: 'Collatz.Buchi.R3.F56.Sanity.btopGen_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:815:0: 'Collatz.Buchi.R3.F56.Sanity.q4evenTop_paper_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:816:0: 'Collatz.Buchi.R3.F56.Sanity.thm1_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:817:0: 'Collatz.Buchi.R3.F56.Sanity.thm0_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:818:0: 'Collatz.Buchi.R3.F56.Sanity.thm2_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:819:0: 'Collatz.Buchi.R3.F56.Sanity.thm3_wide_c' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:820:0: 'Collatz.Buchi.R3.F56.Sanity.thm3_wide_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:821:0: 'Collatz.Buchi.R3.F56.Sanity.wtop_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/F56/Sanity.lean:822:0: 'Collatz.Buchi.R3.F56.Sanity.btop_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9305/9615] Built CollatzProof.Buchi.R3.Z01.U_CM3 (80s)
+✔ [9306/9615] Built CollatzProof.Buchi.R3.F28a.U_SAPOW (39s)
+✔ [9307/9615] Built CollatzProof.Buchi.R3.PM2aX1.U_TOPB (64s)
+⚠ [9308/9615] Built CollatzProof.Buchi.R3.H1.U_U4 (13s)
+warning: CollatzProof/Buchi/R3/H1/U_U4.lean:38:24: Variable name `hall` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hall
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9309/9615] Built CollatzProof.Buchi.R3.QStar.H (43s)
+✔ [9310/9615] Built CollatzProof.Buchi.R3.Z01.U_MWT (81s)
+✔ [9311/9615] Built CollatzProof.Buchi.R3.TransCh.U_Core (14s)
+⚠ [9312/9615] Built CollatzProof.Buchi.R3.R5A.U_U6 (31s)
+warning: CollatzProof/Buchi/R3/R5A/U_U6.lean:228:42: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5A/U_U6.lean:243:37: Variable name `hz` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5A/U_U6.lean:243:50: Variable name `hz'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9313/9615] Built CollatzProof.Buchi.R3.R5E.U_SOF1 (21s)
+✔ [9314/9615] Built CollatzProof.Buchi.R3.F28a.U_K3 (25s)
+✔ [9315/9615] Built CollatzProof.Buchi.R3.F28b.U_Timing (32s)
+✔ [9316/9615] Built CollatzProof.Buchi.R3.H8.U_MAIN (33s)
+✔ [9317/9615] Built CollatzProof.Buchi.R3.R5E.U_POLY2 (38s)
+✔ [9318/9615] Built CollatzProof.Buchi.R3.ChainDio.U_DioB (59s)
+✔ [9319/9615] Built CollatzProof.Buchi.R3.F8a.U_TPOS (35s)
+✔ [9320/9615] Built CollatzProof.Buchi.R3.F12.F1C (45s)
+⚠ [9321/9615] Built CollatzProof.Buchi.R3.H3.U_G7 (19s)
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:41:25: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:41:35: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:53:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:66:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:67:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H3/U_G7.lean:180:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9322/9615] Built CollatzProof.Buchi.R3.F28b.U_RBBar (11s)
+⚠ [9323/9615] Built CollatzProof.Buchi.R3.Z41.U_FM (43s)
+warning: CollatzProof/Buchi/R3/Z41/U_FM.lean:160:57: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/Z41/U_FM.lean:160:70: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9324/9615] Built CollatzProof.Buchi.R3.Z41.U_MODEL (17s)
+⚠ [9325/9615] Built CollatzProof.Buchi.R3.H2.U_C (29s)
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:63:31: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:202:52: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:211:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:211:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:217:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:217:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:241:52: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:256:60: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:256:79: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H2/U_C.lean:257:4: `if_neg` has been deprecated: Use `ite_eq_right` instead
+✔ [9326/9615] Built CollatzProof.Buchi.R3.R5E.U_HK2 (30s)
+⚠ [9327/9615] Built CollatzProof.Buchi.R3.R5A.U_U7 (14s)
+warning: CollatzProof/Buchi/R3/R5A/U_U7.lean:393:32: Variable name `hS0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5A/U_U7.lean:469:65: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9328/9615] Built CollatzProof.Buchi.R3.F28a.U_TRSHORT (58s)
+⚠ [9329/9615] Built CollatzProof.Buchi.R3.SRUp.U_MS (30s)
+warning: CollatzProof/Buchi/R3/SRUp/U_MS.lean:107:35: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+ℹ [9330/9615] Built CollatzProof.Buchi.R3.Wide.Main (21s)
+info: CollatzProof/Buchi/R3/Wide/Main.lean:137:0: 'Collatz.Buchi.R3.Wide.accSeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:138:0: 'Collatz.Buchi.R3.Wide.accSeg_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:139:0: 'Collatz.Buchi.R3.Wide.accSeg_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:140:0: 'Collatz.Buchi.R3.Wide.windowCh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:141:0: 'Collatz.Buchi.R3.Wide.windowCh_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:142:0: 'Collatz.Buchi.R3.Wide.windowChExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:143:0: 'Collatz.Buchi.R3.Wide.windowChExists_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:144:0: 'Collatz.Buchi.R3.Wide.thm0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:145:0: 'Collatz.Buchi.R3.Wide.thm0_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:146:0: 'Collatz.Buchi.R3.Wide.thm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:147:0: 'Collatz.Buchi.R3.Wide.thm1_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:148:0: 'Collatz.Buchi.R3.Wide.thm2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:149:0: 'Collatz.Buchi.R3.Wide.thm2_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:150:0: 'Collatz.Buchi.R3.Wide.thm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:151:0: 'Collatz.Buchi.R3.Wide.thm3_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:152:0: 'Collatz.Buchi.R3.Wide.wtop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/Wide/Main.lean:153:0: 'Collatz.Buchi.R3.Wide.wtop_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9331/9615] Built CollatzProof.Buchi.R3.Z41.U_Z2 (22s)
+⚠ [9332/9615] Built CollatzProof.Buchi.R3.H3.U_G8 (28s)
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:177:21: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:188:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:194:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:216:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:260:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:264:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H3/U_G8.lean:328:22: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9333/9615] Built CollatzProof.Buchi.R3.LexMax.U_W2 (50s)
+warning: CollatzProof/Buchi/R3/LexMax/U_W2.lean:157:32: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9334/9615] Built CollatzProof.Buchi.R3.F28a.U_TCM (20s)
+✔ [9335/9615] Built CollatzProof.Buchi.R3.H1.U_U6a (35s)
+⚠ [9336/9615] Built CollatzProof.Buchi.R3.H3.U_G6 (31s)
+warning: CollatzProof/Buchi/R3/H3/U_G6.lean:233:22: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9337/9615] Built CollatzProof.Buchi.R3.PM2aX1.Main (25s)
+✔ [9338/9615] Built CollatzProof.Buchi.R3.F28a.U_OCORE (37s)
+✔ [9339/9615] Built CollatzProof.Buchi.R3.Z01.U_MMain (24s)
+⚠ [9340/9615] Built CollatzProof.Buchi.R3.R5E.U_SOF2 (23s)
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:48:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:104:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:111:8: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:216:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:233:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:254:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:262:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:338:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:342:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/R5E/U_SOF2.lean:409:23: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9341/9615] Built CollatzProof.Buchi.R3.F8a.U_TBAND (17s)
+✔ [9342/9615] Built CollatzProof.Buchi.R3.Z01.U_CMI (28s)
+⚠ [9343/9615] Built CollatzProof.Buchi.R3.LexMax.U_L2 (38s)
+warning: CollatzProof/Buchi/R3/LexMax/U_L2.lean:198:32: Variable name `hm` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hm
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/LexMax/U_L2.lean:198:53: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9344/9615] Built CollatzProof.Buchi.R3.Z41.U_CYCa (29s)
+✔ [9345/9615] Built CollatzProof.Buchi.R3.H2.Main (11s)
+✔ [9346/9615] Built CollatzProof.Buchi.R3.F28b.U_Params (31s)
+✔ [9347/9615] Built CollatzProof.Buchi.R3.TransCh.U_TransCh (25s)
+✔ [9348/9615] Built CollatzProof.Buchi.R3.H8.Main (21s)
+✔ [9349/9615] Built CollatzProof.Buchi.R3.SRUp.U_TR (40s)
+✔ [9350/9615] Built CollatzProof.Buchi.R3.Paper (19s)
+✔ [9351/9615] Built CollatzProof.Buchi.R3.H7.Defs (20s)
+✔ [9352/9615] Built CollatzProof.Buchi.R3.F12.Sanity (20s)
+✔ [9353/9615] Built CollatzProof.Buchi.R3.F28a.U_K2 (34s)
+✔ [9354/9615] Built CollatzProof.Buchi.R3.QStar.F (53s)
+✔ [9355/9615] Built CollatzProof.Buchi.R3.H7.U_R (16s)
+⚠ [9356/9615] Built CollatzProof.Buchi.R3.LexMax.U_A2 (75s)
+warning: CollatzProof/Buchi/R3/LexMax/U_A2.lean:151:22: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/LexMax/U_A2.lean:237:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/LexMax/U_A2.lean:303:22: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9357/9615] Built CollatzProof.Buchi.R3.R5A.U_U8 (30s)
+warning: CollatzProof/Buchi/R3/R5A/U_U8.lean:61:25: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9358/9615] Built CollatzProof.Buchi.R3.F28b.U_DichoA (33s)
+✔ [9359/9615] Built CollatzProof.Buchi.R3.LexMax.U_L3a (59s)
+✔ [9360/9615] Built CollatzProof.Buchi.R3.H3.U_BAR (25s)
+✔ [9361/9615] Built CollatzProof.Buchi.R3.Z01.Main (22s)
+✔ [9362/9615] Built CollatzProof.Buchi.R3.ChainDio.U_DioC (41s)
+✔ [9363/9615] Built CollatzProof.Buchi.R3.H8.EvenHD (21s)
+✔ [9364/9615] Built CollatzProof.Buchi.R3.Z41.U_CYCb (25s)
+✔ [9365/9615] Built CollatzProof.Buchi.R3.H8.GuardWide (6.3s)
+✔ [9366/9615] Built CollatzProof.Buchi.R3.H3.Main (8.5s)
+✔ [9367/9615] Built CollatzProof.Buchi.R3.F28a.U_DIO2A (49s)
+✔ [9368/9615] Built CollatzProof.Buchi.R3.Z41.U_CELLS (44s)
+⚠ [9369/9615] Built CollatzProof.Buchi.R3.Z50.U_MAIN (110s)
+warning: CollatzProof/Buchi/R3/Z50/U_MAIN.lean:189:39: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CollatzProof/Buchi/R3/Z50/U_MAIN.lean:217:39: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [9370/9615] Built CollatzProof.Buchi.R3.F28a.U_GAMMA (54s)
+✔ [9371/9615] Built CollatzProof.Buchi.R3.LexMax.U_W3 (44s)
+✔ [9372/9615] Built CollatzProof.Buchi.R3.ClassAll.Statements (17s)
+✔ [9373/9615] Built CollatzProof.Buchi.R3.H8.GuardIff (12s)
+✔ [9374/9615] Built CollatzProof.Buchi.R3.SRUp.U_CD (40s)
+⚠ [9375/9615] Built CollatzProof.Buchi.R3.R5A.U_U9 (22s)
+warning: CollatzProof/Buchi/R3/R5A/U_U9.lean:124:37: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9376/9615] Built CollatzProof.Buchi.R3.ChainDio.U_3TC (25s)
+✔ [9377/9615] Built CollatzProof.Buchi.R3.H7.U_W (47s)
+✔ [9378/9615] Built CollatzProof.Buchi.R3.LexMax.U_L3b (29s)
+✔ [9379/9615] Built CollatzProof.Buchi.R3.F28b.U_AltChainL (50s)
+⚠ [9380/9615] Built CollatzProof.Buchi.R3.ChainDio.U_Rate (30s)
+warning: CollatzProof/Buchi/R3/ChainDio/U_Rate.lean:542:18: Variable name `hβ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hβ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9381/9615] Built CollatzProof.Buchi.R3.SRUp.U_FG (52s)
+✔ [9382/9615] Built CollatzProof.Buchi.R3.Z41.U_Z3P (22s)
+✔ [9383/9615] Built CollatzProof.Buchi.R3.H1.U_U6b (59s)
+✔ [9384/9615] Built CollatzProof.Buchi.R3.ChainDio.U_23C (33s)
+✔ [9385/9615] Built CollatzProof.Buchi.R3.ClassAll.Main (19s)
+✔ [9386/9615] Built CollatzProof.Buchi.R3.F28b.U_AltChain (9.7s)
+✔ [9387/9615] Built CollatzProof.Buchi.R3.LexMax.U_A3a (40s)
+✔ [9388/9615] Built CollatzProof.Buchi.R3.R5A.U_U10 (20s)
+✔ [9389/9615] Built CollatzProof.Buchi.R3.H1.U_U8 (9.0s)
+✔ [9390/9615] Built CollatzProof.Buchi.R3.SRUp.U_FD (12s)
+✔ [9391/9615] Built CollatzProof.Buchi.R3.Z41.U_ZB (13s)
+✔ [9392/9615] Built CollatzProof.Buchi.R3.SRUp.U_MM (28s)
+✔ [9393/9615] Built CollatzProof.Buchi.R3.F28b.U_DichoB (20s)
+✔ [9394/9615] Built CollatzProof.Buchi.R3.LexMax.U_L4 (25s)
+✔ [9395/9615] Built CollatzProof.Buchi.R3.Z01b.U_K7 (459s)
+✔ [9396/9615] Built CollatzProof.Buchi.R3.F28a.U_DIO2B (26s)
+✔ [9397/9615] Built CollatzProof.Buchi.R3.R5A.U_U11 (18s)
+⚠ [9398/9615] Built CollatzProof.Buchi.R3.H1.U_U9 (17s)
+warning: CollatzProof/Buchi/R3/H1/U_U9.lean:133:37: Variable name `hall` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hall
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9399/9615] Built CollatzProof.Buchi.R3.F28a.U_WIDTH3 (46s)
+⚠ [9400/9615] Built CollatzProof.Buchi.R3.Z41.U_ZC (16s)
+warning: CollatzProof/Buchi/R3/Z41/U_ZC.lean:229:31: Variable name `hδ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hδ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9401/9615] Built CollatzProof.Buchi.R3.F28b.Main (14s)
+✔ [9402/9615] Built CollatzProof.Buchi.R3.ChainDio.U_23 (33s)
+✔ [9403/9615] Built CollatzProof.Buchi.R3.Z41.U_MAIN (5.9s)
+⚠ [9404/9615] Built CollatzProof.Buchi.R3.H7.U_E1 (43s)
+warning: CollatzProof/Buchi/R3/H7/U_E1.lean:113:5: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/H7/U_E1.lean:115:82: Variable name `hκ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hκ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9405/9615] Built CollatzProof.Buchi.R3.R5A.U_U12 (15s)
+⚠ [9406/9615] Built CollatzProof.Buchi.R3.H1.U_U11 (16s)
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:39:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:69:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:101:53: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:123:45: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [e2G, e2Br, PMap.cls, PMap.clsJ, h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:264:58: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:267:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:268:65: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:269:67: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:285:55: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:286:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:286:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:288:59: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:291:20: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:307:57: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:310:61: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:321:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/U_U11.lean:322:56: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [9407/9615] Built CollatzProof.Buchi.R3.Z41.Main (11s)
+✔ [9408/9615] Built CollatzProof.Buchi.R3.H7.U_L (83s)
+✔ [9409/9615] Built CollatzProof.Buchi.R3.ChainDio.U_3T (49s)
+✔ [9410/9615] Built CollatzProof.Buchi.R3.F28a.U_3TC (23s)
+✔ [9411/9615] Built CollatzProof.Buchi.R3.SRUp.U_K1 (32s)
+✔ [9412/9615] Built CollatzProof.Buchi.R3.F28a.U_RATEO (24s)
+✔ [9413/9615] Built CollatzProof.Buchi.R3.F28a.U_23C (24s)
+✔ [9414/9615] Built CollatzProof.Buchi.R3.F28a.U_EX (26s)
+✔ [9415/9615] Built CollatzProof.Buchi.R3.SRUp.U_K2a (37s)
+✔ [9416/9615] Built CollatzProof.Buchi.R3.ChainDio.U_Mir (6.0s)
+✔ [9417/9615] Built CollatzProof.Buchi.R3.R5A.U_U13 (11s)
+✔ [9418/9615] Built CollatzProof.Buchi.R3.ChainDio.Main (7.1s)
+✔ [9419/9615] Built CollatzProof.Buchi.R3.H7.U_B0 (19s)
+⚠ [9420/9615] Built CollatzProof.Buchi.R3.H7.U_T (19s)
+warning: CollatzProof/Buchi/R3/H7/U_T.lean:73:22: Variable name `hω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9421/9615] Built CollatzProof.Buchi.R3.R5A.Main (13s)
+✔ [9422/9615] Built CollatzProof.Buchi.R3.R5E.U_GR2 (14s)
+✔ [9423/9615] Built CollatzProof.Buchi.R3.F28a.U_RATE4 (21s)
+✔ [9424/9615] Built CollatzProof.Buchi.R3.R5E.U_E4B (17s)
+⚠ [9425/9615] Built CollatzProof.Buchi.R3.H1.U_U10 (47s)
+warning: CollatzProof/Buchi/R3/H1/U_U10.lean:122:10: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/H1/U_U10.lean:172:6: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/H1/U_U10.lean:228:30: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+✔ [9426/9615] Built CollatzProof.Buchi.R3.F28a.U_3T (25s)
+✔ [9427/9615] Built CollatzProof.Buchi.R3.F28a.U_23 (28s)
+✔ [9428/9615] Built CollatzProof.Buchi.R3.R5N.U_LANG (11s)
+✔ [9429/9615] Built CollatzProof.Buchi.R3.R5A.Finite (12s)
+✔ [9430/9615] Built CollatzProof.Buchi.R3.R5E.U_F2 (10s)
+✔ [9431/9615] Built CollatzProof.Buchi.R3.Y2U.U_Cor (6.8s)
+✔ [9432/9615] Built CollatzProof.Buchi.R3.LexMax.U_A3b (60s)
+✔ [9433/9615] Built CollatzProof.Buchi.R3.R5E.U_E4C (10s)
+✔ [9434/9615] Built CollatzProof.Buchi.R3.H1.Main (8.3s)
+✔ [9435/9615] Built CollatzProof.Buchi.R3.H7.U_CL (16s)
+✔ [9436/9615] Built CollatzProof.Buchi.R3.Half.O5 (516s)
+✔ [9437/9615] Built CollatzProof.Buchi.R3.R5E.U_E2 (7.6s)
+✔ [9438/9615] Built CollatzProof.Buchi.R3.H7.U_3K (22s)
+✔ [9439/9615] Built CollatzProof.Buchi.R3.Y2U.Main (9.3s)
+✔ [9440/9615] Built CollatzProof.Buchi.R3.R5N.U_PERW (11s)
+✔ [9441/9615] Built CollatzProof.Buchi.R3.R5N.U_FREQ (12s)
+⚠ [9442/9615] Built CollatzProof.Buchi.R3.H1.T2Full (9.0s)
+warning: CollatzProof/Buchi/R3/H1/T2Full.lean:100:62: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/H1/T2Full.lean:101:68: `if_pos` has been deprecated: Use `ite_eq_left` instead
+✔ [9443/9615] Built CollatzProof.Buchi.R3.H1h.Defs (9.8s)
+✔ [9444/9615] Built CollatzProof.Buchi.R3.H7.U_2S (10s)
+✔ [9445/9615] Built CollatzProof.Buchi.R3.R5E.U_ABS2 (7.2s)
+✔ [9446/9615] Built CollatzProof.Buchi.R3.H1h.U_U0 (4.6s)
+✔ [9447/9615] Built CollatzProof.Buchi.R3.F28a.U_4TC (23s)
+⚠ [9448/9615] Built CollatzProof.Buchi.R3.Q5ORD.Main (25s)
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:81:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:81:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:82:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:82:18: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:87:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:96:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:96:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:105:21: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:137:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:211:57: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:217:49: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:223:49: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:223:59: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:230:49: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:230:59: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:237:35: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:298:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:298:30: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:404:21: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:408:21: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:412:21: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:416:21: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:505:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:557:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:736:44: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:744:24: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:871:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:871:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:895:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:895:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:973:32: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CollatzProof/Buchi/R3/Q5ORD/Main.lean:1038:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [9449/9615] Built CollatzProof.Buchi.R3.R5N.U_BR1 (10s)
+warning: CollatzProof/Buchi/R3/R5N/U_BR1.lean:46:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9450/9615] Built CollatzProof.Buchi.R3.R5N.U_HMAX (10s)
+✔ [9451/9615] Built CollatzProof.Buchi.R3.H1h.U_U1 (4.8s)
+✔ [9452/9615] Built CollatzProof.Buchi.R3.R5N.U_FACT1 (11s)
+✔ [9453/9615] Built CollatzProof.Buchi.R3.R5N.U_JM (12s)
+✔ [9454/9615] Built CollatzProof.Buchi.R3.H7.Main (10s)
+✔ [9455/9615] Built CollatzProof.Buchi.R3.R5E.MainA0 (11s)
+✔ [9456/9615] Built CollatzProof.Buchi.R3.LevL.Statements (7.0s)
+✔ [9457/9615] Built CollatzProof.Buchi.R3.LexMax.Main (25s)
+✔ [9458/9615] Built CollatzProof.Buchi.R3.Paper2 (4.4s)
+✔ [9459/9615] Built CollatzProof.Buchi.R3.R5N.U_LPP2 (7.1s)
+⚠ [9460/9615] Built CollatzProof.Buchi.R3.H1h.U_U2 (8.4s)
+warning: CollatzProof/Buchi/R3/H1h/U_U2.lean:257:76: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9461/9615] Built CollatzProof.Buchi.R3.R5N.U_HGT (10s)
+warning: CollatzProof/Buchi/R3/R5N/U_HGT.lean:51:19: Variable name `hmb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/R5N/U_HGT.lean:52:57: Variable name `hlast` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlast
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9462/9615] Built CollatzProof.Buchi.R3.F28a.U_4T (17s)
+✔ [9463/9615] Built CollatzProof.Buchi.R3.Sanity2.VA2Drop (7.6s)
+✔ [9464/9615] Built CollatzProof.Buchi.R3.Q5UB.Defs (16s)
+⚠ [9465/9615] Built CollatzProof.Buchi.R3.J9.Drop_pow2 (7.9s)
+warning: CollatzProof/Buchi/R3/J9/Drop_pow2.lean:27:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CollatzProof/Buchi/R3/J9/Drop_pow2.lean:133:0: 'Collatz.Buchi.R3.J9.not_y5_2_J_noPow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_pow2.lean:134:0: 'Collatz.Buchi.R3.J9.sharp_answer_noPow2_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_pow2.lean:135:0: 'Collatz.Buchi.R3.J9.gTP_not_pow2' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9466/9615] Built CollatzProof.Buchi.R3.Sanity2.VA2Subsume (8.0s)
+⚠ [9467/9615] Built CollatzProof.Buchi.R3.J9.Drop_lexwf (8.0s)
+warning: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:48:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:48:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:98:23: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:98:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:125:0: 'Collatz.Buchi.R3.J9.lexPre_noTrans_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_lexwf.lean:126:0: 'Collatz.Buchi.R3.J9.L0_not_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9468/9615] Built CollatzProof.Buchi.R3.J9.Drop_trans (8.7s)
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:179:0: 'Collatz.Buchi.R3.J9.densS_noTrans_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:180:0: 'Collatz.Buchi.R3.J9.densSUp_noTrans_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:181:0: 'Collatz.Buchi.R3.J9.r6blk_noTrans_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:182:0: 'Collatz.Buchi.R3.J9.r6bar_noTrans_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:183:0: 'Collatz.Buchi.R3.J9.F5_noSW_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:184:0: 'Collatz.Buchi.R3.J9.rt_not_incompTrans' depends on axioms: [propext]
+info: CollatzProof/Buchi/R3/J9/Drop_trans.lean:185:0: 'Collatz.Buchi.R3.J9.wf_no_back' does not depend on any axioms
+⚠ [9469/9615] Built CollatzProof.Buchi.R3.PB.Main (13s)
+warning: CollatzProof/Buchi/R3/PB/Main.lean:31:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/PB/Main.lean:31:18: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/PB/Main.lean:47:34: Variable name `B` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _B
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/PB/Main.lean:108:34: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/PB/Main.lean:108:53: Variable name `N` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _N
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9470/9615] Built CollatzProof.Buchi.R3.R5N.U_PLISS (16s)
+✔ [9471/9615] Built CollatzProof.Buchi.R3.LevL.Defs (10s)
+✔ [9472/9615] Built CollatzProof.Buchi.R3.R5N.U_GAP (16s)
+✔ [9473/9615] Built CollatzProof.Buchi.R3.Sanity2.VA1Nec (12s)
+ℹ [9474/9615] Built CollatzProof.Buchi.R3.J9.Opt5 (13s)
+info: CollatzProof/Buchi/R3/J9/Opt5.lean:103:0: 'Collatz.Buchi.R3.J9.opt2_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Opt5.lean:104:0: 'Collatz.Buchi.R3.J9.opt2_nine_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [9475/9615] Built CollatzProof.Buchi.R3.R5N.U_FACT2 (20s)
+✔ [9476/9615] Built CollatzProof.Buchi.R3.Q5UB.U_TERRAS (8.5s)
+✔ [9477/9615] Built CollatzProof.Buchi.R3.LevL.U_RANK (7.5s)
+✔ [9478/9615] Built CollatzProof.Buchi.R3.R5N.U_WID (12s)
+⚠ [9479/9615] Built CollatzProof.Buchi.R3.LevL.U_CONG (8.1s)
+warning: CollatzProof/Buchi/R3/LevL/U_CONG.lean:187:47: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9480/9615] Built CollatzProof.Buchi.R3.Q5UB.U_WSUM (10s)
+✔ [9481/9615] Built CollatzProof.Buchi.R3.Sanity2.VA2Nonvac (19s)
+⚠ [9482/9615] Built CollatzProof.Buchi.R3.Sanity2.VA2Ctrl (19s)
+warning: CollatzProof/Buchi/R3/Sanity2/VA2Ctrl.lean:45:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9483/9615] Built CollatzProof.Buchi.R3.J9.Drop_r6g (19s)
+warning: CollatzProof/Buchi/R3/J9/Drop_r6g.lean:28:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CollatzProof/Buchi/R3/J9/Drop_r6g.lean:158:0: 'Collatz.Buchi.R3.J9.r6g_X0zero_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_r6g.lean:159:0: 'Collatz.Buchi.R3.J9.not_r6g_noX0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9484/9615] Built CollatzProof.Buchi.R3.J9.Drop_F5incomp (19s)
+info: CollatzProof/Buchi/R3/J9/Drop_F5incomp.lean:305:0: 'Collatz.Buchi.R3.J9.not_F5_noIncomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_F5incomp.lean:306:0: 'Collatz.Buchi.R3.J9.col_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CollatzProof/Buchi/R3/J9/Drop_F5incomp.lean:307:0: 'Collatz.Buchi.R3.J9.Rc_not_strictWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9485/9615] Built CollatzProof.Buchi.R3.Sanity2.VA1Adv (19s)
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:20:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:23:61: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:29:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:33:76: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:36:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:42:27: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:46:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:65:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: CollatzProof/Buchi/R3/Sanity2/VA1Adv.lean:68:26: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+✔ [9486/9615] Built CollatzProof.Buchi.R3.Sanity2.VA1Check (20s)
+⚠ [9487/9615] Built CollatzProof.Buchi.R3.H1h.U_U3 (18s)
+warning: CollatzProof/Buchi/R3/H1h/U_U3.lean:94:30: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9488/9615] Built CollatzProof.Buchi.R3.Sanity2.VA1Helper (20s)
+⚠ [9489/9615] Built CollatzProof.Buchi.R3.Half.Fails (21s)
+warning: CollatzProof/Buchi/R3/Half/Fails.lean:199:21: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9490/9615] Built CollatzProof.Buchi.R3.Q5UB.U_GRAPH (14s)
+✔ [9491/9615] Built CollatzProof.Buchi.R3.LevL.U_AUTD (14s)
+✔ [9492/9615] Built CollatzProof.Buchi.R3.Q5UB.U_AFF (16s)
+✔ [9493/9615] Built CollatzProof.Buchi.R3.F28a.U_CELLS (17s)
+✔ [9494/9615] Built CollatzProof.Buchi.R3.Q5UB.U_SPECa (16s)
+✔ [9495/9615] Built CollatzProof.Buchi.R3.Sanity2.All (6.4s)
+✔ [9496/9615] Built CollatzProof.Buchi.R3.LevL.U_SHIFT (11s)
+✔ [9497/9615] Built CollatzProof.Buchi.R3.LevL.U_PROJ (19s)
+✔ [9498/9615] Built CollatzProof.Buchi.R3.R5N.U_N1 (20s)
+✔ [9499/9615] Built CollatzProof.Buchi.R3.LevL.U_BORD (12s)
+✔ [9500/9615] Built CollatzProof.Buchi.R3.J9.NegY5 (11s)
+⚠ [9501/9615] Built CollatzProof.Buchi.R3.LevL.U_DEN (13s)
+warning: CollatzProof/Buchi/R3/LevL/U_DEN.lean:42:29: Variable name `hξ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hξ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/LevL/U_DEN.lean:42:46: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/LevL/U_DEN.lean:43:5: Variable name `hgt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9502/9615] Built CollatzProof.Buchi.R3.LevL.U_NTA (21s)
+✔ [9503/9615] Built CollatzProof.Buchi.R3.LevL.U_LEV0 (15s)
+✔ [9504/9615] Built CollatzProof.Buchi.R3.LevL.U_BEDGE (15s)
+✔ [9505/9615] Built CollatzProof.Buchi.R3.Q5UB.U_SPECb (9.1s)
+✔ [9506/9615] Built CollatzProof.Buchi.R3.LevL.U_T5 (16s)
+✔ [9507/9615] Built CollatzProof.Buchi.R3.Q5UB.U_FALL (10s)
+✔ [9508/9615] Built CollatzProof.Buchi.R3.LevL.U_PUMP (25s)
+✔ [9509/9615] Built CollatzProof.Buchi.R3.LevL.U_GRAPH (18s)
+✔ [9510/9615] Built CollatzProof.Buchi.R3.Q5UB.U_COUNTa (19s)
+✔ [9511/9615] Built CollatzProof.Buchi.R3.SRUp.U_RH (36s)
+✔ [9512/9615] Built CollatzProof.Buchi.R3.LevL.U_BAUT (11s)
+✔ [9513/9615] Built CollatzProof.Buchi.R3.LevL.U_UNION (18s)
+✔ [9514/9615] Built CollatzProof.Buchi.R3.J9.NegF5 (16s)
+✔ [9515/9615] Built CollatzProof.Buchi.R3.J9.NegLex (17s)
+⚠ [9516/9615] Built CollatzProof.Buchi.R3.LevL.U_LEVCEX (19s)
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:51:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:51:71: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:53:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:53:75: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:75:8: This simp argument is unused:
+  cPlus
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:84:24: `if_true` has been deprecated: Use `ite_true` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:89:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:93:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:96:51: `if_false` has been deprecated: Use `ite_false` instead
+warning: CollatzProof/Buchi/R3/LevL/U_LEVCEX.lean:184:17: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9517/9615] Built CollatzProof.Buchi.R3.H1h.U_U4 (16s)
+warning: CollatzProof/Buchi/R3/H1h/U_U4.lean:107:19: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9518/9615] Built CollatzProof.Buchi.R3.Q5UB.U_COUNTb (14s)
+⚠ [9519/9615] Built CollatzProof.Buchi.R3.LevL.U_AFF (14s)
+warning: CollatzProof/Buchi/R3/LevL/U_AFF.lean:214:51: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9520/9615] Built CollatzProof.Buchi.R3.LevL.U_NTB (9.8s)
+✔ [9521/9615] Built CollatzProof.Buchi.R3.R5N.U_N2 (11s)
+✔ [9522/9615] Built CollatzProof.Buchi.R3.F28a.U_TCSA (17s)
+✔ [9523/9615] Built CollatzProof.Buchi.R3.LevL.U_L12 (18s)
+✔ [9524/9615] Built CollatzProof.Buchi.R3.Z01b.U_K3 (588s)
+✔ [9525/9615] Built CollatzProof.Buchi.R3.H1h.U_U5 (7.1s)
+✔ [9526/9615] Built CollatzProof.Buchi.R3.LevL.U_LEVA (10s)
+✔ [9527/9615] Built CollatzProof.Buchi.R3.Z01b.U_K5 (592s)
+✔ [9528/9615] Built CollatzProof.Buchi.R3.R5N.U_NF (4.9s)
+✔ [9529/9615] Built CollatzProof.Buchi.R3.LevL.U_T280A (15s)
+✔ [9530/9615] Built CollatzProof.Buchi.R3.F28a.U_ADD (7.3s)
+✔ [9531/9615] Built CollatzProof.Buchi.R3.Q5UB.U_MAIN (11s)
+✔ [9532/9615] Built CollatzProof.Buchi.R3.LevL.U_LEVB (4.2s)
+⚠ [9533/9615] Built CollatzProof.Buchi.R3.LevL.U_PSTAR (12s)
+warning: CollatzProof/Buchi/R3/LevL/U_PSTAR.lean:132:48: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/LevL/U_PSTAR.lean:133:5: Variable name `h₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/LevL/U_PSTAR.lean:141:90: Variable name `hL₁` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL₁
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9534/9615] Built CollatzProof.Buchi.R3.LevL.U_EXC (10s)
+✔ [9535/9615] Built CollatzProof.Buchi.R3.LevL.U_BDESC (19s)
+✔ [9536/9615] Built CollatzProof.Buchi.R3.R5N.U_NEAR (6.5s)
+✔ [9537/9615] Built CollatzProof.Buchi.R3.R5N.U_BR2 (7.1s)
+⚠ [9538/9615] Built CollatzProof.Buchi.R3.H1h.U_U6 (8.0s)
+warning: CollatzProof/Buchi/R3/H1h/U_U6.lean:154:14: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9539/9615] Built CollatzProof.Buchi.R3.R5N.U_L1 (9.6s)
+⚠ [9540/9615] Built CollatzProof.Buchi.R3.R5N.U_BR3 (3.2s)
+warning: CollatzProof/Buchi/R3/R5N/U_BR3.lean:40:49: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5N/U_BR3.lean:50:24: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/R5N/U_BR3.lean:90:34: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9541/9615] Built CollatzProof.Buchi.R3.F28a.Main (9.6s)
+✔ [9542/9615] Built CollatzProof.Buchi.R3.Q5UB.U_EXFa (8.9s)
+✔ [9543/9615] Built CollatzProof.Buchi.R3.R5N.U_LP (3.2s)
+✔ [9544/9615] Built CollatzProof.Buchi.R3.LevL.U_LEVC (10s)
+✔ [9545/9615] Built CollatzProof.Buchi.R3.H1h.U_U7 (7.2s)
+✔ [9546/9615] Built CollatzProof.Buchi.R3.R5N.U_HP (10s)
+✔ [9547/9615] Built CollatzProof.Buchi.R3.LevL.U_LEVNAT (7.5s)
+✔ [9548/9615] Built CollatzProof.Buchi.R3.R5N.U_O2 (9.2s)
+✔ [9549/9615] Built CollatzProof.Buchi.R3.R5N.U_HN (15s)
+✔ [9550/9615] Built CollatzProof.Buchi.R3.Q5UB.U_EXFb (9.8s)
+✔ [9551/9615] Built CollatzProof.Buchi.R3.H1h.U_U8 (8.7s)
+✔ [9552/9615] Built CollatzProof.Buchi.R3.LevL.U_L3 (27s)
+✔ [9553/9615] Built CollatzProof.Buchi.R3.SRUp.U_CH (35s)
+✔ [9554/9615] Built CollatzProof.Buchi.R3.Q5UB.NotOptFull (3.0s)
+✔ [9555/9615] Built CollatzProof.Buchi.R3.R5N.MainII (8.2s)
+✔ [9556/9615] Built CollatzProof.Buchi.R3.H1h.U_U9 (7.3s)
+✔ [9557/9615] Built CollatzProof.Buchi.R3.CFPump.U_PUMP (8.5s)
+✔ [9558/9615] Built CollatzProof.Buchi.R3.R5N.U_BR4B (8.6s)
+✔ [9559/9615] Built CollatzProof.Buchi.R3.R5N.U_L2 (8.9s)
+✔ [9560/9615] Built CollatzProof.Buchi.R3.LevL.U_L4 (9.4s)
+✔ [9561/9615] Built CollatzProof.Buchi.R3.SRUp.U_K3 (8.9s)
+✔ [9562/9615] Built CollatzProof.Buchi.R3.Q5UB.Main (9.5s)
+✔ [9563/9615] Built CollatzProof.Buchi.R3.H1h.Main (6.1s)
+✔ [9564/9615] Built CollatzProof.Buchi.R3.SRUp.U_K2b (12s)
+✔ [9565/9615] Built CollatzProof.Buchi.R3.R5N.U_BR4A (6.6s)
+✔ [9566/9615] Built CollatzProof.Buchi.R3.LevL.U_MAINL (4.6s)
+✔ [9567/9615] Built CollatzProof.Buchi.R3.R5N.U_LPP (7.3s)
+✔ [9568/9615] Built CollatzProof.Buchi.R3.R5E.U_F1A (3.2s)
+✔ [9569/9615] Built CollatzProof.Buchi.R3.LevL.U_BANDM (5.8s)
+✔ [9570/9615] Built CollatzProof.Buchi.R3.H1h.Full (7.3s)
+✔ [9571/9615] Built CollatzProof.Buchi.R3.SRUp.U_COR (6.7s)
+✔ [9572/9615] Built CollatzProof.Buchi.R3.R5E.U_F1B (4.7s)
+✔ [9573/9615] Built CollatzProof.Buchi.R3.R5E.U_H1B (8.8s)
+✔ [9574/9615] Built CollatzProof.Buchi.R3.R5N.Main (9.0s)
+✔ [9575/9615] Built CollatzProof.Buchi.R3.LevL.U_T280B (11s)
+✔ [9576/9615] Built CollatzProof.Buchi.R3.SRUp.Main (9.3s)
+✔ [9577/9615] Built CollatzProof.Buchi.R3.R5E.U_E5 (7.0s)
+✔ [9578/9615] Built CollatzProof.Buchi.R3.LevL.U_TRANS (9.1s)
+✔ [9579/9615] Built CollatzProof.Buchi.R3.R5E.Main (8.3s)
+✔ [9580/9615] Built CollatzProof.Buchi.R3.Z01b.U_K2 (657s)
+✔ [9581/9615] Built CollatzProof.Buchi.R3.LevL.TransFull (9.0s)
+✔ [9582/9615] Built CollatzProof.Buchi.R3.LevL.Main (10s)
+✔ [9583/9615] Built CollatzProof.Buchi.R3.Z01b.U_K1 (717s)
+✔ [9584/9615] Built CollatzProof.Buchi.R3.Z01b.U_PW3 (10s)
+✔ [9585/9615] Built CollatzProof.Buchi.R3.F48a.PotBTab (4.5s)
+✔ [9586/9615] Built CollatzProof.Buchi.R3.Z01b.U_MainCore (6.2s)
+✔ [9587/9615] Built CollatzProof.Buchi.R3.F48a.InfTab (11s)
+⚠ [9588/9615] Built CollatzProof.Buchi.R3.F48a.Sem (13s)
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:79:14: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:182:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:263:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:267:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:338:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:346:36: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:388:44: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:403:30: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:418:15: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:480:33: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:482:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:485:23: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:511:17: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:511:28: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+warning: CollatzProof/Buchi/R3/F48a/Sem.lean:514:17: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+✔ [9589/9615] Built CollatzProof.Buchi.R3.F48a.FinPotB (17s)
+⚠ [9590/9615] Built CollatzProof.Buchi.R3.QStar.G (400s)
+warning: CollatzProof/Buchi/R3/QStar/G.lean:111:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:111:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:50: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:119:61: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:125:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:125:17: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:39: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:50: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:135:61: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:144:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:144:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:144:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:144:39: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: CollatzProof/Buchi/R3/QStar/G.lean:221:57: This simp argument is unused:
+  hpx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gDFA, gTab, gSem, hy, hx, Py, Px, ty, tx, hpy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CollatzProof/Buchi/R3/QStar/G.lean:232:52: This simp argument is unused:
+  hpy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gDFA, gTab, gSem, hy, hx, Py, Px, ty, tx, hpx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CollatzProof/Buchi/R3/QStar/G.lean:243:52: This simp argument is unused:
+  hpy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gDFA, gTab, gSem, hy, hx, Py, Px, ty, tx, hpx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CollatzProof/Buchi/R3/QStar/G.lean:243:57: This simp argument is unused:
+  hpx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gDFA, gTab, gSem, hy, hx, Py, Px, ty, tx, hpy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [9591/9615] Built CollatzProof.Buchi.R3.QStar.Main (5.8s)
+✔ [9592/9615] Built CollatzProof.Buchi.R3.Paper4 (4.8s)
+✔ [9593/9615] Built CollatzProof.Buchi.R3.F48a.Shape (48s)
+⚠ [9594/9615] Built CollatzProof.Buchi.R3.F48a.CountBase (6.5s)
+warning: CollatzProof/Buchi/R3/F48a/CountBase.lean:40:15: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9595/9615] Built CollatzProof.Buchi.R3.F48a.SplitStage (6.9s)
+✔ [9596/9615] Built CollatzProof.Buchi.R3.F48a.InfCert (74s)
+✔ [9597/9615] Built CollatzProof.Buchi.R3.F48a.Count7 (62s)
+✔ [9598/9615] Built CollatzProof.Buchi.R3.F48a.Count3 (78s)
+✔ [9599/9615] Built CollatzProof.Buchi.R3.F48a.Count6 (123s)
+✔ [9600/9615] Built CollatzProof.Buchi.R3.F48a.PotTab (203s)
+✔ [9601/9615] Built CollatzProof.Buchi.R3.F48a.Count5 (150s)
+✔ [9602/9615] Built CollatzProof.Buchi.R3.F48a.Count4 (174s)
+✔ [9603/9615] Built CollatzProof.Buchi.R3.F48a.FinPot (48s)
+✔ [9604/9615] Built CollatzProof.Buchi.R3.F48a.SplitFact (95s)
+✔ [9605/9615] Built CollatzProof.Buchi.R3.F48a.Count0 (267s)
+✔ [9606/9615] Built CollatzProof.Buchi.R3.F48a.Count1 (306s)
+✔ [9607/9615] Built CollatzProof.Buchi.R3.F48a.Count2 (390s)
+✔ [9608/9615] Built CollatzProof.Buchi.R3.F48a.CountAll (14s)
+✔ [9609/9615] Built CollatzProof.Buchi.R3.F48a.Counts (13s)
+⚠ [9610/9615] Built CollatzProof.Buchi.R3.F48a.Split (117s)
+warning: CollatzProof/Buchi/R3/F48a/Split.lean:145:19: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F48a/Split.lean:151:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: CollatzProof/Buchi/R3/F48a/Split.lean:162:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [9611/9615] Built CollatzProof.Buchi.R3.F48a.Main (2.3s)
+✔ [9612/9615] Built CollatzProof.Buchi.R3.Paper3 (7.4s)
+⚠ [9613/9615] Built CollatzProof.Buchi.R3.Root (8.3s)
+warning: CollatzProof/Buchi/R3/Root.lean:1013:50: Variable name `hodd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hodd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollatzProof/Buchi/R3/Root.lean:2173:63: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [9614/9615] Built CollatzProof.Buchi.R3.Release (5.0s)
+Build completed successfully (9615 jobs).
+# exit status 0, 2026-12-24T21:16:12+09:00

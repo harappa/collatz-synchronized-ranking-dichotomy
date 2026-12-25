@@ -1,12 +1,13 @@
 /-
-Counts the modules `CollatzProof.Buchi.*` in the import closure and the constants declared in them, traverses every
-constant reachable from these constants (including those of Mathlib and of the Lean core), and prints the axioms met
-on the way. The root module `CollatzProof.Buchi.Paper` imports every file of `CollatzProof/Buchi` (through
-`All.lean`), so the modules counted are all 15 files of the directory.
+Counts the modules `CollatzProof.*` in the import closure of the entry module `CollatzProof.Buchi.R3.Release` and the
+constants declared in them, traverses every constant reachable from these constants (including those of Mathlib and of
+the Lean core), and prints the axioms met on the way. The entry module imports the root module
+`CollatzProof.Buchi.R3.Root`, the modules of `R3/Half` and `R3/Extra`, the controls of the statement checks and the
+root module `CollatzProof.Buchi.Paper` of revision r2, so the modules counted are all Lean files under `CollatzProof/`.
 Run with `lake env lean verify/Closure.lean` after `lake build`.
-Expected output: 15 modules, and the axioms `propext`, `Classical.choice` and `Quot.sound` only.
+Expected output: 691 modules, and the axioms `propext`, `Classical.choice` and `Quot.sound` only.
 -/
-import CollatzProof.Buchi.Paper
+import CollatzProof.Buchi.R3.Release
 open Lean Elab Command
 
 /-- All constants reachable from `todo` through the constants used in types and values. -/
@@ -29,12 +30,12 @@ run_cmd do
   let mut own : Array Name := #[]
   let mut modset : NameSet := {}
   for m in mods do
-    if (`CollatzProof.Buchi).isPrefixOf m then
+    if (`CollatzProof).isPrefixOf m then
       modset := modset.insert m
   for (n, _) in env.constants.toList do
     if let some idx := env.getModuleIdxFor? n then
       let m := mods[idx.toNat]!
-      if (`CollatzProof.Buchi).isPrefixOf m then
+      if (`CollatzProof).isPrefixOf m then
         own := own.push n
   let reach := reachable env own
   let mut axs : Array Name := #[]

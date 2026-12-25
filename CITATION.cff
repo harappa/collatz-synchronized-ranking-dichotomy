@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the preprint that it accompanies (preferred-citation)."
+type: software
+title: "Lean 4 formalization accompanying \"Synchronized rankings of generalized Collatz maps: disjunctively well-founded transition invariants and maps outside the dichotomy\""
+version: "r3"
+date-released: "2026-12-25"
+authors:
+  - family-names: "Nashida"
+    given-names: "Hiroyuki"
+license: Apache-2.0
+repository-code: "https://github.com/harappa/collatz-synchronized-ranking-dichotomy"
+preferred-citation:
+  type: article
+  title: "Synchronized rankings of generalized Collatz maps: disjunctively well-founded transition invariants and maps outside the dichotomy"
+  authors:
+    - family-names: "Nashida"
+      given-names: "Hiroyuki"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25465940"
+  status: preprint
+  notes: "Preprint, revision r3 (the DOI is the concept DOI of all revisions). Part IV of a series on termination certificates for Collatz-type maps"

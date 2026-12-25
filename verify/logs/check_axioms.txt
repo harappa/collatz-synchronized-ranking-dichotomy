@@ -1,8 +1,9 @@
-# 2026-12-21T08:56:19+09:00 $ python3 -I verify/check_axioms.py probe.txt
-Paper*.lean: 1 files (Paper.lean), 142 theorems paper_*
-output: 142 reports of `#print axioms`, no error, 0 warning(s)
-   119 x [propext, Classical.choice, Quot.sound]
-    18 x [propext, Quot.sound]
-     3 x [propext]
-     2 x no axioms
+# 2026-12-24T21:16:37+09:00 $ python3 -I -B verify/check_axioms.py verify/logs/probe.txt
+Root.lean: 1 file (Root.lean), 551 theorems paper_*
+output: 681 reports of `#print axioms`, no error, 0 warning(s)
+   643 x [propext, Classical.choice, Quot.sound]
+    23 x [propext, Quot.sound]
+     9 x [propext]
+     6 x no axioms
 ALL OK
+# exit status 0, 2026-12-24T21:16:37+09:00

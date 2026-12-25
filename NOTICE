@@ -1,8 +1,7 @@
-Lean 4 formalization accompanying "Synchronized rankings of generalized Collatz maps: a dichotomy, and a barrier for automatic well-founded orders in every base"
+Lean 4 formalization and computations accompanying the preprint "Synchronized rankings of generalized Collatz maps: disjunctively well-founded transition invariants and maps outside the dichotomy" by Hiroyuki Nashida (2026), revision r3
 Copyright 2026 Hiroyuki Nashida
 
-Lean 4 formalization and computations accompanying the preprint "Synchronized rankings of generalized Collatz maps: a dichotomy, and a barrier for automatic well-founded orders in every base" by Hiroyuki Nashida (2026). Licensed
-under the Apache License, Version 2.0 (see LICENSE).
+Licensed under the Apache License, Version 2.0 (see LICENSE).
 
 Third-party components
 

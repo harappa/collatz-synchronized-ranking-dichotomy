@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the axioms reported by verify/Probe.lean for every theorem paper_* of the module CollatzProof.Buchi.Paper.
+"""Check the axioms reported by verify/Probe.lean for every theorem paper_* of the module CollatzProof.Buchi.R3.Root.
 
 Run from the root of this repository, after `lake build`:
 
@@ -8,14 +8,15 @@ Run from the root of this repository, after `lake build`:
     lake env lean verify/Probe.lean | python3 verify/check_axioms.py     # the same, reading standard input
     python3 verify/check_axioms.py --self-test                           # test this script on synthetic outputs
 
-The theorems are found by scanning the files CollatzProof/Buchi/Paper*.lean of this repository (comments removed);
+The theorems are found by scanning the file CollatzProof/Buchi/R3/Root.lean of this repository (comments removed);
 they are not listed in this script. The check passes if and only if
  1. the output contains no error message of Lean;
- 2. for every theorem paper_* of these files, the output contains exactly one report of `#print axioms` for the name
-    Collatz.Buchi.Paper.<name>, and the reported axioms are a subset of [propext, Classical.choice, Quot.sound]
+ 2. for every theorem paper_* of this file, the output contains exactly one report of `#print axioms` for the name
+    Collatz.Buchi.R3.Root.<name>, and the reported axioms are a subset of [propext, Classical.choice, Quot.sound]
     (in particular, sorryAx and project-specific axioms fail the check);
  3. every other report of `#print axioms` in the output also lists only these three axioms, and no report names a
-    theorem paper_* that is not declared in these files.
+    theorem paper_* that is not declared in this file (the reports for the controls and the auxiliary declaration of
+    the modules CollatzProof.Buchi.R3.Half.* and CollatzProof.Buchi.R3.Extra.* are checked by 3).
 It prints a summary and ALL OK with exit status 0 if the check passes, and lists the problems with exit status 1
 otherwise. Python 3, standard library only; it does not run Lean.
 """
@@ -29,13 +30,17 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parent.parent
-PAPER_DIR = ROOT / "CollatzProof" / "Buchi"
-NAMESPACE = "Collatz.Buchi.Paper"
+PAPER_DIR = ROOT / "CollatzProof" / "Buchi" / "R3"
+NAMESPACE = "Collatz.Buchi.R3.Root"
 ALLOWED = ("propext", "Classical.choice", "Quot.sound")
 DECL = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)?(?:(?:private|protected|noncomputable)[ \t]+)*"
                   r"(?:theorem|lemma)[ \t]+(paper_\w+)", re.M)
-DEPENDS = re.compile(r"'([^'\s]+)' depends on axioms: \[([^\]]*)\]")
-NO_AXIOMS = re.compile(r"'([^'\s]+)' does not depend on any axioms")
+# A report starts a line; the name may contain apostrophes (Lean names such as `foo'`), so it is read up to the last
+# apostrophe before the verb. REPORT matches every line that starts like a report, so that a report the two patterns
+# cannot read (for example a name with a space) is a problem and not silently skipped.
+DEPENDS = re.compile(r"^'(\S+)' depends on axioms: \[([^\]]*)\]", re.M)
+NO_AXIOMS = re.compile(r"^'(\S+)' does not depend on any axioms", re.M)
+REPORT = re.compile(r"^'.*' (?:depends on axioms|does not depend on any axioms)", re.M)
 ERROR = re.compile(r"^(?:.*?:\d+:\d+: )?error:.*$", re.M)
 WARNING = re.compile(r"^(?:.*?:\d+:\d+: )?warning:.*$", re.M)
 
@@ -74,7 +79,7 @@ def strip_comments(s: str) -> str:
 
 
 def paper_theorems(paper_dir: Path) -> tuple[list[Path], list[str]]:
-    files = sorted(paper_dir.glob("Paper*.lean"))
+    files = sorted(paper_dir.glob("Root.lean"))
     names: list[str] = []
     for p in files:
         names += DECL.findall(strip_comments(p.read_text(encoding="utf-8")))
@@ -90,6 +95,10 @@ def parse(output: str) -> tuple[dict[str, list[tuple[str, ...]]], list[str], int
     for m in NO_AXIOMS.finditer(output):
         reports.setdefault(m.group(1), []).append(())
     errors = [m.group(0).strip() for m in ERROR.finditer(output)]
+    read = len(DEPENDS.findall(output)) + len(NO_AXIOMS.findall(output))
+    seen = len(REPORT.findall(output))
+    if read != seen:
+        errors.append(f"{seen} lines start like a report of `#print axioms`, but only {read} of them can be read")
     return reports, errors, len(WARNING.findall(output))
 
 
@@ -99,7 +108,7 @@ def check(output: str, names: list[str]) -> tuple[list[str], dict[str, list[tupl
     problems += [f"Lean reported an error: {e}" for e in errors]
     for n, k in sorted(Counter(names).items()):
         if k > 1:
-            problems.append(f"{n}: declared {k} times in Paper*.lean")
+            problems.append(f"{n}: declared {k} times in Root.lean")
     expected = {f"{NAMESPACE}.{n}" for n in names}
     for full in sorted(expected):
         k = len(reports.get(full, []))
@@ -113,12 +122,12 @@ def check(output: str, names: list[str]) -> tuple[list[str], dict[str, list[tupl
             if bad:
                 problems.append(f"{full}: depends on {', '.join(bad)} (allowed: {', '.join(ALLOWED)})")
         if full not in expected and full.rsplit(".", 1)[-1].startswith("paper_"):
-            problems.append(f"{full}: reported, but not a theorem paper_* of Paper*.lean in {NAMESPACE}")
+            problems.append(f"{full}: reported, but not a theorem paper_* of Root.lean in {NAMESPACE}")
     return problems, reports, warnings
 
 
 def summary(names: list[str], files: list[Path], reports: dict[str, list[tuple[str, ...]]], warnings: int) -> None:
-    print(f"Paper*.lean: {len(files)} files ({', '.join(p.name for p in files)}), {len(names)} theorems paper_*")
+    print(f"Root.lean: {len(files)} file ({', '.join(p.name for p in files)}), {len(names)} theorems paper_*")
     total = sum(len(rs) for rs in reports.values())
     print(f"output: {total} reports of `#print axioms`, no error, {warnings} warning(s)")
     sets = Counter(axioms for rs in reports.values() for axioms in rs)
@@ -143,11 +152,18 @@ def self_test(names: list[str]) -> int:
          False),
         ("a missing report", out(good[1:]), False),
         ("a duplicated report", out(good + good[:1]), False),
-        ("an error of Lean", out(["verify/Probe.lean:3:0: error: unknown constant 'Collatz.Buchi.Paper.x'"] + good),
+        ("an error of Lean", out(["verify/Probe.lean:3:0: error: unknown constant 'Collatz.Buchi.R3.Root.x'"] + good),
          False),
         ("a report of an undeclared theorem paper_*",
          out(good + [f"'{NAMESPACE}.paper_undeclared' depends on axioms: [propext]"]), False),
         ("another declaration with sorryAx", out(good + ["'Collatz.Buchi.foo' depends on axioms: [sorryAx]"]), False),
+        ("another declaration whose name contains an apostrophe, with sorryAx",
+         out(good + ["'Collatz.Buchi.foo'' depends on axioms: [sorryAx]"]), False),
+        ("other declarations whose names contain apostrophes, without axioms and with a standard one",
+         out(good + ["'Collatz.Buchi.foo''' does not depend on any axioms",
+                     "'Collatz.Buchi.f'g' depends on axioms: [propext]"]), True),
+        ("a report that the patterns do not read", out(good + ["'Collatz.Buchi.foo bar' depends on axioms: [propext]"]),
+         False),
         ("empty output", "", False),
     ]
     bad = 0
@@ -170,7 +186,7 @@ def main() -> int:
     a = ap.parse_args()
     files, names = paper_theorems(PAPER_DIR)
     if not names:
-        print(f"no theorem paper_* found in {PAPER_DIR}/Paper*.lean")
+        print(f"no theorem paper_* found in {PAPER_DIR}/Root.lean")
         print("1 problem(s)")
         return 1
     if a.self_test:
